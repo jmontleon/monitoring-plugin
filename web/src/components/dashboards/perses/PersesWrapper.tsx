@@ -32,7 +32,10 @@ import {
   DatasourceStoreProvider,
   VariableProviderWithQueryParams,
 } from '@perses-dev/dashboards';
-import { ChartThemeColor, getThemeColors } from '@patternfly/react-charts';
+import {
+	ChartThemeColor,
+	getThemeColors
+} from '@patternfly/react-charts/victory';
 import ErrorAlert from '../shared/error';
 import { usePatternFlyTheme } from './hooks/usePatternflyTheme';
 import { CachedDatasourceAPI } from './perses/datasource-api';
@@ -88,7 +91,7 @@ export function PersesWrapper({ children, project }: PersesWrapperProps) {
   const muiTheme = getTheme(theme, {
     typography: {
       ...typography,
-      fontFamily: 'var(--pf-v5-global--FontFamily--text)',
+      fontFamily: "var(--pf-t--global--font--family--body)",
     },
     shape: {
       borderRadius: 0,

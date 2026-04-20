@@ -92,7 +92,7 @@ export const IncidentsTable = ({ namespace }) => {
                         ''
                       )}
                       {alert.warning > 0 ? (
-                        <Label color="gold" icon={<InfoCircleIcon />}>
+                        <Label color="yellow" icon={<InfoCircleIcon />}>
                           {alert.warning}
                         </Label>
                       ) : (
