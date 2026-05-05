@@ -39,7 +39,7 @@ import { MonitoringState } from '../../reducers/observe';
 import { severityRowFilter } from './AlertUtils';
 import { EmptyBox } from '../console/console-shared/src/components/empty-state/EmptyBox';
 import withFallback from '../console/console-shared/error/fallbacks/withFallback';
-import { Flex, FlexItem, PageSection, PageSectionVariants } from '@patternfly/react-core';
+import { Flex, FlexItem, PageSection } from '@patternfly/react-core';
 
 const StateCounts: React.FC<{ alerts: PrometheusAlert[] }> = ({ alerts }) => {
   const { t } = useTranslation(process.env.I18N_NAMESPACE);
@@ -82,7 +82,7 @@ const alertStateFilter = (t): RowFilter => ({
 });
 
 const tableRuleClasses = [
-  'pf-v5-u-w-50 pf-u-w-33-on-sm', // Name
+  'pf-v6-u-w-50 pf-u-w-33-on-sm', // Name
   'pf-m-hidden pf-m-visible-on-sm', // Severity
   '', // Alert state
   'pf-m-hidden pf-m-visible-on-sm', // Source
@@ -102,7 +102,7 @@ const RuleTableRow: React.FC<RowProps<Rule>> = ({ obj }) => {
             <MonitoringResourceIcon resource={RuleResource} />
           </FlexItem>
           <FlexItem>
-            <Link to={getRuleUrl(perspective, obj)} className="pf-v5-u-text-break-word">
+            <Link to={getRuleUrl(perspective, obj)} className="pf-v6-u-text-break-word">
               {obj.name}
             </Link>
           </FlexItem>
@@ -211,7 +211,7 @@ const AlertRulesPage_: React.FC = () => {
       <Helmet>
         <title>Alerting</title>
       </Helmet>
-      <PageSection variant={PageSectionVariants.light}>
+      <PageSection variant="secondary">
         <ListPageFilter
           data={staticData}
           // eslint-disable-next-line @typescript-eslint/ban-ts-comment

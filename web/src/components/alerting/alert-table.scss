@@ -1,19 +1,19 @@
-.aggregatedalert-row .pf-v5-c-table__expandable-row {
-  background-color: var(--pf-v5-global--BackgroundColor--200);
+.aggregatedalert-row .pf-v6-c-table__expandable-row {
+  background-color: var(--pf-t--global--background--color--300);
 
   .aggregatedalert-row__alert-table-head {
     position: sticky;
     top: 0;
-    background-color: var(--pf-v5-global--BackgroundColor--200);
+    background-color: var(--pf-t--global--background--color--300);
     z-index: 100;
   }
 
-  & .pf-v5-c-table__expandable-row-content {
+  & .pf-v6-c-table__expandable-row-content {
     padding: 0 0 0 40px;
   }
 
   & table {
-    background-color: var(--pf-v5-global--BackgroundColor--200);
+    background-color: var(--pf-t--global--background--color--300);
   }
 
   & tr {

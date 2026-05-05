@@ -198,7 +198,7 @@ export const SingleTypeaheadDropdown: React.FC<SingleTypeaheadDropdownProps> = (
 
   const onSelect = (
     _event: React.MouseEvent<Element, MouseEvent> | undefined,
-    value: string | number | undefined,
+    value: SelectOptionProps['value'] | undefined,
   ) => {
     if (enableCreateNew && value === CREATE_NEW) {
       if (!selectOptions.some((item) => item.value === filterValue)) {
@@ -353,7 +353,7 @@ export const SingleTypeaheadDropdown: React.FC<SingleTypeaheadDropdownProps> = (
             resizeToFit
               ? {
                   // eslint-disable-next-line max-len
-                  width: `max(calc(${selectedItemWidth}px + var(--pf-v5-c-text-input-group__text-input--PaddingLeft) + var(--pf-v5-c-text-input-group__text-input--PaddingRight)), var(--pf-v5-c-text-input-group__text-input--MinWidth))`,
+                  width: `max(calc(${selectedItemWidth}px + var(--pf-v6-c-text-input-group__text-input--PaddingInlineStart) + var(--pf-v6-c-text-input-group__text-input--PaddingInlineEnd)), var(--pf-v6-c-text-input-group__text-input--MinWidth))`,
                 }
               : {}
           }

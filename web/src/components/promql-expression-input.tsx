@@ -71,7 +71,7 @@ export const theme = EditorView.theme({
     outline: 'none',
   },
   '.cm-tooltip.cm-completionInfo': {
-    backgroundColor: 'var(--pf-v5-global--BackgroundColor--200)',
+    backgroundColor: 'var(--pf-t--global--background--color--300)',
     border: 'none',
     marginTop: '-11px',
     padding: '10px',
@@ -86,7 +86,7 @@ export const theme = EditorView.theme({
       borderWidth: '10px',
       borderStyle: 'solid',
       borderColor: 'transparent',
-      borderRightColor: 'var(--pf-v5-global--BackgroundColor--200)',
+      borderRightColor: 'var(--pf-t--global--background--color--300)',
     },
     marginLeft: '12px',
   },
@@ -100,7 +100,7 @@ export const theme = EditorView.theme({
       borderWidth: '10px',
       borderStyle: 'solid',
       borderColor: 'transparent',
-      borderLeftColor: 'var(--pf-v5-global--BackgroundColor--200)',
+      borderLeftColor: 'var(--pf-t--global--background--color--300)',
     },
     marginRight: '12px',
   },
@@ -110,24 +110,24 @@ export const theme = EditorView.theme({
     verticalAlign: 'middle',
   },
   '.cm-selectionMatch': {
-    backgroundColor: 'var(--pf-v5-global--BackgroundColor--100)',
+    backgroundColor: 'var(--pf-t--global--background--color--100)',
   },
   '.cm-completionDetail': {
     float: 'right',
-    color: 'var(--pf-v5-global--palette--black-500)',
+    color: 'var(--pf-t--color--gray--40)',
   },
   '.cm-tooltip': {
-    backgroundColor: 'var(--pf-v5-global--BackgroundColor--100)',
-    borderColor: 'var(--pf-v5-global--BorderColor--100)',
+    backgroundColor: 'var(--pf-t--global--background--color--100)',
+    borderColor: 'var(--pf-t--global--border--color--default)',
   },
   '.cm-tooltip.cm-tooltip-autocomplete': {
-    boxShadow: 'var(--pf-v5-global--BoxShadow--sm)',
+    boxShadow: 'var(--pf-t--global--box-shadow--sm)',
     '& > ul': {
-      fontFamily: 'var(--pf-v5-c-code-block__pre--FontFamily), monospace',
-      fontSize: 'var(--pf-v5-global--FontSize--sm)',
+      fontFamily: 'var(--pf-v6-c-code-block__pre--FontFamily), monospace',
+      fontSize: 'var(--pf-t--global--font--size--sm)',
     },
     '& > ul > li[aria-selected]': {
-      backgroundColor: 'var(--pf-v5-global--BackgroundColor--200)',
+      backgroundColor: 'var(--pf-t--global--background--color--300)',
       color: 'unset',
     },
     '& > ul > li': {
@@ -137,11 +137,11 @@ export const theme = EditorView.theme({
   '.cm-completionMatchedText': {
     textDecoration: 'none',
     fontWeight: 'bold',
-    color: 'var(--pf-v5-global--palette--blue-400)',
+    color: 'var(--pf-t--color--blue--50)',
   },
   '.cm-completionIcon-function, .cm-completionIcon-method': {
     '&:after': { content: "'\\ea8c'" },
-    color: 'var(--pf-v5-global--palette--purple-500)',
+    color: 'var(--pf-t--color--purple--100)',
   },
   '.cm-completionIcon-class': {
     '&:after': { content: "'○'" },
@@ -154,7 +154,7 @@ export const theme = EditorView.theme({
   },
   '.cm-completionIcon-constant': {
     '&:after': { content: "'\\eb5f'" },
-    color: 'var(--pf-v5-global--primary-color--100)',
+    color: 'var(--pf-t--global--color--brand--default)',
   },
   '.cm-completionIcon-type': {
     '&:after': { content: "'𝑡'" },
@@ -167,14 +167,14 @@ export const theme = EditorView.theme({
   },
   '.cm-completionIcon-keyword': {
     '&:after': { content: "'\\eb62'" },
-    color: 'var(--pf-v5-global--palette--black-600)',
+    color: 'var(--pf-t--color--gray--50)',
   },
   '.cm-completionIcon-namespace': {
     '&:after': { content: "'▢'" },
   },
   '.cm-completionIcon-text': {
     '&:after': { content: "'\\ea95'" },
-    color: 'var(--pf-v5-global--palette--gold-400)',
+    color: 'var(--pf-t--color--yellow--40)',
   },
 });
 
@@ -228,17 +228,17 @@ export const selectAutocompleteOnHoverPlugin = ViewPlugin.fromClass(
 
 export const promqlHighlighter = HighlightStyle.define([
   { tag: tags.name, color: '#000' },
-  { tag: tags.number, color: 'var(--pf-v5-global--success-color--100)' },
-  { tag: tags.string, color: 'var(--pf-v5-global--danger-color--200)' },
-  { tag: tags.keyword, color: 'var(--pf-v5-global--custom-color--200)', fontWeight: 'bold' },
+  { tag: tags.number, color: 'var(--pf-t--global--color--status--success--default)' },
+  { tag: tags.string, color: 'var(--pf-t--global--color--status--danger--200)' },
+  { tag: tags.keyword, color: 'var(--pf-t--global--color--status--custom--200)', fontWeight: 'bold' },
   {
     tag: tags.function(tags.variableName),
-    color: 'var(--pf-v5-global--custom-color--200)',
+    color: 'var(--pf-t--global--color--status--custom--200)',
     fontWeight: 'bold',
   },
-  { tag: tags.labelName, color: 'var(--pf-v5-global--warning-color--200)' },
+  { tag: tags.labelName, color: 'var(--pf-t--global--color--status--warning--200)' },
   { tag: tags.operator },
-  { tag: tags.modifier, color: 'var(--pf-v5-global--custom-color--200)', fontWeight: 'bold' },
+  { tag: tags.modifier, color: 'var(--pf-t--global--color--status--custom--200)', fontWeight: 'bold' },
   { tag: tags.paren },
   { tag: tags.squareBracket },
   { tag: tags.brace },
@@ -403,22 +403,22 @@ export const PromQLExpressionInput: React.FC<PromQLExpressionInputProps> = ({
   };
 
   return (
-    <div className="query-browser__query pf-v5-c-dropdown">
+    <div className="query-browser__query">
       <div
         ref={containerRef}
         onBlur={handleBlur}
-        className="pf-v5-c-form-control query-browser__query-input"
+        className="pf-v6-c-form-control query-browser__query-input"
       ></div>
       {errorMessage && (
         <div
-          className="pf-v5-c-form__helper-text"
+          className="pf-v6-c-form__helper-text"
           id="helper-text-promql-expression-input"
           aria-live="polite"
         >
-          <div className="pf-v5-c-helper-text">
-            <div className="pf-v5-c-helper-text__item pf-v5-m-warning">
-              <YellowExclamationTriangleIcon className="pf-v5-c-helper-text__item-icon" />
-              <span className="pf-v5-c-helper-text__item-text">{errorMessage}</span>
+          <div className="pf-v6-c-helper-text">
+            <div className="pf-v6-c-helper-text__item pf-v5-m-warning">
+              <YellowExclamationTriangleIcon className="pf-v6-c-helper-text__item-icon" />
+              <span className="pf-v6-c-helper-text__item-text">{errorMessage}</span>
             </div>
           </div>
         </div>

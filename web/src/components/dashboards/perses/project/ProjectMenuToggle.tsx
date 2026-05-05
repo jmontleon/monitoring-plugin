@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { MenuToggle, Popper } from '@patternfly/react-core';
+import { MenuToggle } from '@patternfly/react-core';
 import { default as classNames } from 'classnames';
 
 const ProjectMenuToggle = (props: {
@@ -80,15 +80,8 @@ const ProjectMenuToggle = (props: {
 
   return (
     <div ref={containerRef}>
-      <Popper
-        trigger={toggle}
-        popper={menu}
-        direction="down"
-        position="left"
-        appendTo={containerRef.current}
-        isVisible={isOpen}
-        enableFlip={false}
-      />
+      {toggle}
+      {isOpen && menu}
     </div>
   );
 };

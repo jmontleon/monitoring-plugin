@@ -78,7 +78,7 @@ const SimpleSelectBase: React.FunctionComponent<SimpleSelectProps> = ({
 
   const _onSelect = (
     _event: React.MouseEvent<Element, MouseEvent> | undefined,
-    value: string | number | undefined,
+    value: SelectOptionProps['value'] | undefined,
   ) => {
     onSelect && onSelect(_event, value);
     setSelected(initialOptions.find((o) => o.value === value));

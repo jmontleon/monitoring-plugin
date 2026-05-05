@@ -12,6 +12,7 @@ import {
   Checkbox,
   DescriptionList,
   DescriptionListDescription,
+  DescriptionListGroup,
   Divider,
   Form,
   FormGroup,
@@ -24,10 +25,10 @@ import {
   MenuToggle,
   MenuToggleElement,
   PageSection,
-  PageSectionVariants,
   Select,
   SelectList,
   SelectOption,
+  SelectOptionProps,
   TextArea,
   TextInput,
   Timestamp,
@@ -104,14 +105,18 @@ const NegativeMatcherHelp = () => {
 
   return (
     <DescriptionList>
-      <DescriptionListDescription className="pf-v5-u-text-align-center">
-        {t('Select the negative matcher option to update the label value to a not equals matcher.')}
-      </DescriptionListDescription>
-      <DescriptionListDescription className="pf-v5-u-text-align-center">
-        {t(
-          'If both the RegEx and negative matcher options are selected, the label value must not match the regular expression.',
-        )}
-      </DescriptionListDescription>
+      <DescriptionListGroup>
+        <DescriptionListDescription className="pf-v6-u-text-align-center">
+          {t('Select the negative matcher option to update the label value to a not equals matcher.')}
+        </DescriptionListDescription>
+      </DescriptionListGroup>
+      <DescriptionListGroup>
+        <DescriptionListDescription className="pf-v6-u-text-align-center">
+          {t(
+            'If both the RegEx and negative matcher options are selected, the label value must not match the regular expression.',
+          )}
+        </DescriptionListDescription>
+      </DescriptionListGroup>
     </DescriptionList>
   );
 };
@@ -271,7 +276,7 @@ const SilenceForm_: React.FC<SilenceFormProps> = ({ defaults, history, Info, tit
       <Helmet>
         <title>{title}</title>
       </Helmet>
-      <PageSection variant={PageSectionVariants.light}>
+      <PageSection variant="secondary">
         <Title headingLevel="h1">{title}</Title>
         <HelperText>
           <HelperTextItem className="monitoring__title-help-text">
@@ -283,7 +288,7 @@ const SilenceForm_: React.FC<SilenceFormProps> = ({ defaults, history, Info, tit
       </PageSection>
       <Divider />
 
-      <PageSection variant={PageSectionVariants.light}>
+      <PageSection variant="secondary">
         <Form onSubmit={onSubmit} maxWidth="950px">
           {Info && <Info />}
           {error && <Alert variant="danger" isInline title={error} />}
@@ -308,8 +313,8 @@ const SilenceForm_: React.FC<SilenceFormProps> = ({ defaults, history, Info, tit
                 <Select
                   data-test="silence-for"
                   isOpen={isOpen}
-                  onSelect={(event: React.MouseEvent | React.ChangeEvent, value: string) => {
-                    setDuration(value);
+                  onSelect={(event: React.MouseEvent | React.ChangeEvent, value: SelectOptionProps['value']) => {
+                    setDuration(value as string);
                     setClosed();
                   }}
                   toggle={(toggleRef: React.Ref<MenuToggleElement>) => (

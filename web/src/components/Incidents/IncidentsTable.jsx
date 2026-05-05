@@ -6,7 +6,6 @@ import {
   CardBody,
   EmptyState,
   EmptyStateBody,
-  EmptyStateIcon,
   Label,
 } from '@patternfly/react-core';
 import InfoCircleIcon from '@patternfly/react-icons/dist/esm/icons/info-circle-icon';
@@ -49,22 +48,22 @@ export const IncidentsTable = ({ namespace }) => {
             </Tr>
           </Thead>
           {_.isEmpty(alertsTableData) || alertsAreLoading ? (
-            <Tr>
-              <Td colSpan={4}>
-                <EmptyState
-                  style={{
-                    height: '150px',
-                  }}
-                >
-                  <EmptyStateBody>
-                    <Bullseye>
-                      <EmptyStateIcon icon={SearchIcon} />
-                    </Bullseye>
-                    <Bullseye>No incidents selected.</Bullseye>
-                  </EmptyStateBody>
-                </EmptyState>
-              </Td>
-            </Tr>
+            <Tbody>
+              <Tr>
+                <Td colSpan={4}>
+                  <EmptyState
+                    icon={SearchIcon}
+                    style={{
+                      height: '150px',
+                    }}
+                  >
+                    <EmptyStateBody>
+                      <Bullseye>No incidents selected.</Bullseye>
+                    </EmptyStateBody>
+                  </EmptyState>
+                </Td>
+              </Tr>
+            </Tbody>
           ) : (
             alertsTableData.map((alert, rowIndex) => {
               return (
@@ -92,7 +91,7 @@ export const IncidentsTable = ({ namespace }) => {
                         ''
                       )}
                       {alert.warning > 0 ? (
-                        <Label color="gold" icon={<InfoCircleIcon />}>
+                        <Label color="yellow" icon={<InfoCircleIcon />}>
                           {alert.warning}
                         </Label>
                       ) : (

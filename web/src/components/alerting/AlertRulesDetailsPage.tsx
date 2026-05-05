@@ -25,7 +25,6 @@ import {
   PageBreadcrumb,
   PageGroup,
   PageSection,
-  PageSectionVariants,
   Popover,
   Title,
   Toolbar,
@@ -201,7 +200,7 @@ const AlertRulesDetailsPage_: React.FC<AlertRulesDetailsPageProps> = ({ match })
               {perspective === 'dev' && (
                 <BreadcrumbItem>
                   <Link
-                    className="pf-v5-c-breadcrumb__link"
+                    className="pf-v6-c-breadcrumb__link"
                     to={getAlertsUrl(perspective, namespace)}
                   >
                     {t('Alerts')}
@@ -210,7 +209,7 @@ const AlertRulesDetailsPage_: React.FC<AlertRulesDetailsPageProps> = ({ match })
               )}
               {perspective !== 'dev' && (
                 <BreadcrumbItem>
-                  <Link className="pf-v5-c-breadcrumb__link" to={getAlertRulesUrl(perspective)}>
+                  <Link className="pf-v6-c-breadcrumb__link" to={getAlertRulesUrl(perspective)}>
                     {t('Alerting rules')}
                   </Link>
                 </BreadcrumbItem>
@@ -218,7 +217,7 @@ const AlertRulesDetailsPage_: React.FC<AlertRulesDetailsPageProps> = ({ match })
               <BreadcrumbItem isActive>{t('Alerting rule details')}</BreadcrumbItem>
             </Breadcrumb>
           </PageBreadcrumb>
-          <PageSection variant={PageSectionVariants.light}>
+          <PageSection variant="secondary">
             <Title headingLevel="h1">
               {/* Leave to keep compatibility with console looks */}
               <MonitoringResourceIcon className="co-m-resource-icon--lg" resource={RuleResource} />
@@ -229,12 +228,12 @@ const AlertRulesDetailsPage_: React.FC<AlertRulesDetailsPageProps> = ({ match })
         </PageGroup>
         <Divider />
         <PageGroup>
-          <PageSection variant={PageSectionVariants.light}>
+          <PageSection variant="secondary">
             <div className="monitoring-heading">
               <Title headingLevel="h2">{t('Alerting rule details')}</Title>
             </div>
           </PageSection>
-          <PageSection variant={PageSectionVariants.light}>
+          <PageSection variant="secondary">
             <Grid sm={12} md={6} hasGutter>
               <GridItem>
                 <DescriptionList>
@@ -351,13 +350,13 @@ const AlertRulesDetailsPage_: React.FC<AlertRulesDetailsPageProps> = ({ match })
           </PageSection>
         </PageGroup>
         <Divider />
-        <PageSection variant={PageSectionVariants.light}>
+        <PageSection variant="secondary">
           <Toolbar className="monitoring-alert-detail-toolbar">
             <ToolbarContent>
               <ToolbarItem variant="label">
                 <Title headingLevel="h2">{t('Active alerts')}</Title>
               </ToolbarItem>
-              <ToolbarGroup align={{ default: 'alignRight' }}>
+              <ToolbarGroup align={{ default: 'alignEnd' }}>
                 <ToolbarItem>
                   <ToggleGraph />
                 </ToolbarItem>
@@ -376,7 +375,7 @@ const AlertRulesDetailsPage_: React.FC<AlertRulesDetailsPageProps> = ({ match })
             <AlertChart rule={rule} />
           ) : null}
           {_.isEmpty(rule?.alerts) ? (
-            <div className="pf-v5-u-text-align-center">{t('None found')}</div>
+            <div className="pf-v6-u-text-align-center">{t('None found')}</div>
           ) : (
             <ActiveAlerts alerts={rule.alerts} ruleID={rule?.id} namespace={namespace} />
           )}

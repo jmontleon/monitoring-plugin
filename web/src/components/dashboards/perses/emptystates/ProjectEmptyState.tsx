@@ -1,9 +1,7 @@
 import React, { ReactElement } from 'react';
 import {
-  Title,
   EmptyState,
   EmptyStateBody,
-  EmptyStateIcon,
   Bullseye,
 } from '@patternfly/react-core';
 import { ListIcon } from '@patternfly/react-icons';
@@ -16,11 +14,7 @@ export function ProjectEmptyState(): ReactElement {
 
   return (
     <Bullseye>
-      <EmptyState>
-        <EmptyStateIcon icon={ListIcon} />
-        <Title headingLevel="h2" size="lg">
-          {t('No Perses Project Available')}
-        </Title>
+      <EmptyState icon={ListIcon} headingLevel="h2" titleText={t('No Perses Project Available')}>
         <EmptyStateBody>
           {t('To explore data, create a Perses Project')}
           <ExternalLink href={'https://github.com/perses/perses-operator'} />

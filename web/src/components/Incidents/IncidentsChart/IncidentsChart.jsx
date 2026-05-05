@@ -10,15 +10,15 @@ import {
   ChartThemeColor,
   ChartTooltip,
   ChartVoronoiContainer,
-} from '@patternfly/react-charts';
+} from '@patternfly/react-charts/victory';
 import { Bullseye, Card, CardTitle, Spinner } from '@patternfly/react-core';
 import { createIncidentsChartBars, formatDate, generateDateArray } from '../utils';
 import { getResizeObserver } from '@patternfly/react-core';
 import { useDispatch, useSelector } from 'react-redux';
 import { setChooseIncident } from '../../../actions/observe';
-import global_danger_color_100 from '@patternfly/react-tokens/dist/esm/global_danger_color_100';
-import global_info_color_100 from '@patternfly/react-tokens/dist/esm/global_info_color_100';
-import global_warning_color_100 from '@patternfly/react-tokens/dist/esm/global_warning_color_100';
+import t_global_color_status_danger_default from '@patternfly/react-tokens/dist/esm/t_global_color_status_danger_default';
+import t_global_color_status_info_default from '@patternfly/react-tokens/dist/esm/t_global_color_status_info_default';
+import t_global_color_status_warning_default from '@patternfly/react-tokens/dist/esm/t_global_color_status_warning_default';
 import { setAlertsAreLoading } from '../../../actions/observe';
 
 const IncidentsChart = ({ incidentsData, chartDays, theme }) => {
@@ -79,8 +79,8 @@ const IncidentsChart = ({ incidentsData, chartDays, theme }) => {
 
   return (
     <Card className="incidents-chart-card">
+      <CardTitle>Incidents Timeline</CardTitle>
       <div ref={containerRef}>
-        <CardTitle>Incidents Timeline</CardTitle>
         {isLoading ? (
           <Bullseye>
             <Spinner aria-label="incidents-chart-spinner" />
@@ -119,19 +119,19 @@ const IncidentsChart = ({ incidentsData, chartDays, theme }) => {
                 {
                   name: 'Critical',
                   symbol: {
-                    fill: theme === 'light' ? global_danger_color_100.var : '#C9190B',
+                    fill: theme === 'light' ? t_global_color_status_danger_default.var : '#C9190B',
                   },
                 },
                 {
                   name: 'Info',
                   symbol: {
-                    fill: theme === 'light' ? global_info_color_100.var : '#06C',
+                    fill: theme === 'light' ? t_global_color_status_info_default.var : '#06C',
                   },
                 },
                 {
                   name: 'Warning',
                   symbol: {
-                    fill: theme === 'light' ? global_warning_color_100.var : '#F0AB00',
+                    fill: theme === 'light' ? t_global_color_status_warning_default.var : '#F0AB00',
                   },
                 },
               ]}

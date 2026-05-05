@@ -17,6 +17,8 @@ import {
   MenuToggle,
   MenuToggleElement,
   Modal,
+  ModalBody,
+  ModalHeader,
   ModalVariant,
   Panel,
   PanelMain,
@@ -48,13 +50,13 @@ import { LoadingInline } from '../console/console-shared/src/components/loading/
 import { Td } from '@patternfly/react-table';
 
 export const tableSilenceClasses = [
-  'pf-v5-c-table__action', // Checkbox
+  'pf-v6-c-table__action', // Checkbox
   'pf-u-w-50 pf-u-w-33-on-sm', // Name
   'pf-m-hidden pf-m-visible-on-sm', // Firing alerts
   '', // State
   'pf-m-hidden pf-m-visible-on-sm', // Creator
   'pf-m-hidden pf-m-visible-on-sm', // Cluster
-  'dropdown-kebab-pf pf-v5-c-table__action',
+  'dropdown-kebab-pf pf-v6-c-table__action',
 ];
 
 export const SilenceTableRow: React.FC<SilenceTableRowProps> = ({ obj, showCheckbox }) => {
@@ -119,7 +121,7 @@ export const SilenceTableRow: React.FC<SilenceTableRowProps> = ({ obj, showCheck
       <Td className={tableSilenceClasses[2]}>
         <SeverityCounts alerts={firingAlerts} />
       </Td>
-      <Td className={classNames(tableSilenceClasses[3], 'pf-v5-u-text-break-word')}>
+      <Td className={classNames(tableSilenceClasses[3], 'pf-v6-u-text-break-word')}>
         <SilenceState silence={obj} />
         {state === SilenceStates.Pending && (
           <StateTimestamp text={t('Starts')} timestamp={startsAt} />
@@ -226,7 +228,7 @@ const SilenceDropdown_: React.FC<SilenceDropdownProps> = ({ history, silence, to
     <>
       <Dropdown
         isOpen={isOpen}
-        onSelect={setClosed}
+        onSelect={(_event, _value) => setClosed()}
         data-test="silence-actions"
         popperProps={{ position: 'right' }}
         onOpenChange={(isOpen: boolean) => (isOpen ? setIsOpen() : setClosed())}
@@ -284,10 +286,10 @@ const ExpireSilenceModal: React.FC<ExpireSilenceModalProps> = ({
     <Modal
       isOpen={isOpen}
       position="top"
-      showClose={false}
-      title={t('Expire silence')}
       variant={ModalVariant.small}
     >
+      <ModalHeader title={t('Expire silence')} />
+      <ModalBody>
       <Flex direction={{ default: 'column' }}>
         <FlexItem>{t('Are you sure you want to expire this silence?')}</FlexItem>
         <Flex direction={{ default: 'column' }}>
@@ -296,7 +298,7 @@ const ExpireSilenceModal: React.FC<ExpireSilenceModalProps> = ({
               <PFAlert isInline title={t('An error occurred')} variant="danger">
                 <Panel isScrollable>
                   <PanelMain maxHeight="100px">
-                    <PanelMainBody className="pf-v5-u-text-break-word monitoring__pre-line">
+                    <PanelMainBody className="pf-v6-u-text-break-word monitoring__pre-line">
                       {errorMessage}
                     </PanelMainBody>
                   </PanelMain>
@@ -319,6 +321,7 @@ const ExpireSilenceModal: React.FC<ExpireSilenceModalProps> = ({
           </Flex>
         </Flex>
       </Flex>
+      </ModalBody>
     </Modal>
   );
 };

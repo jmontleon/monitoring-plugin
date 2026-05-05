@@ -33,11 +33,11 @@ const isIntervalVariable = (itemKey: string): boolean =>
 
 const VariableOptionComponent = ({ value, isSelected, ...rest }) =>
   isIntervalVariable(String(value)) ? (
-    <Tooltip content={value}>
-      <SelectOption value={value} isSelected={isSelected || false}>
-        Auto interval
-      </SelectOption>
-    </Tooltip>
+    <SelectOption value={value} isSelected={isSelected || false}>
+      <Tooltip content={value}>
+        <span>Auto interval</span>
+      </Tooltip>
+    </SelectOption>
   ) : (
     <SelectOption value={value} isSelected={isSelected || false} {...rest}>
       {value === DEFAULT_ALL_VALUE ? 'All' : value}

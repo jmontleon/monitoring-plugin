@@ -15,14 +15,13 @@ import {
   DropdownList,
   EmptyState,
   EmptyStateBody,
-  EmptyStateIcon,
+  EmptyStateFooter,
   EmptyStateVariant,
   Grid,
   GridItem,
   MenuToggle,
   MenuToggleElement,
   PageSection,
-  PageSectionVariants,
   SelectOptionProps,
   Split,
   SplitItem,
@@ -284,7 +283,7 @@ const MetricsActionsMenu: React.FC = () => {
           Actions
         </MenuToggle>
       )}
-      popperProps={{ position: 'right' }}
+      popperProps={{ placement: 'right' }}
       shouldFocusToggleOnSelect
     >
       <DropdownList>
@@ -1033,11 +1032,7 @@ const QueryBrowserWrapper: React.FC<{
   if (customDataSourceName && customDatasourceError) {
     return (
       <div className="query-browser__wrapper graph-empty-state">
-        <EmptyState variant={EmptyStateVariant.full}>
-          <EmptyStateIcon icon={ChartLineIcon} />
-          <Title headingLevel="h2" size="md">
-            {t('Error loading custom data source')}
-          </Title>
+        <EmptyState variant={EmptyStateVariant.full} icon={ChartLineIcon} headingLevel="h2" titleText={t('Error loading custom data source')}>
           <EmptyStateBody>
             {t('An error occurred while loading the custom data source.')}
           </EmptyStateBody>
@@ -1049,17 +1044,15 @@ const QueryBrowserWrapper: React.FC<{
   if (queryStrings.join('') === '') {
     return (
       <div className="query-browser__wrapper graph-empty-state">
-        <EmptyState variant={EmptyStateVariant.full}>
-          <EmptyStateIcon icon={ChartLineIcon} />
-          <Title headingLevel="h2" size="md">
-            {t('No query entered')}
-          </Title>
+        <EmptyState variant={EmptyStateVariant.full} icon={ChartLineIcon} headingLevel="h2" titleText={t('No query entered')}>
           <EmptyStateBody>
             {t('Enter a query in the box below to explore metrics for this cluster.')}
           </EmptyStateBody>
-          <Button onClick={insertExampleQuery} variant="primary">
-            {t('Insert example query')}
-          </Button>
+          <EmptyStateFooter>
+            <Button onClick={insertExampleQuery} variant="primary">
+              {t('Insert example query')}
+            </Button>
+          </EmptyStateFooter>
         </EmptyState>
       </div>
     );
@@ -1200,7 +1193,7 @@ const QueryBrowserPage_: React.FC = () => {
   if (customDataSourceName) {
     if (!extensionsResolved || (!customDataSourceIsResolved && !customDatasourceError)) {
       return (
-        <PageSection variant={PageSectionVariants.light}>
+        <PageSection variant="secondary">
           <Bullseye>
             <LoadingInline />
           </Bullseye>
@@ -1214,7 +1207,7 @@ const QueryBrowserPage_: React.FC = () => {
       <Helmet>
         <title>{t('Metrics')}</title>
       </Helmet>
-      <PageSection variant={PageSectionVariants.light}>
+      <PageSection variant="secondary">
         <Split hasGutter>
           <SplitItem>
             <Title headingLevel="h1">{t('Metrics')}</Title>
@@ -1228,7 +1221,7 @@ const QueryBrowserPage_: React.FC = () => {
           </SplitItem>
         </Split>
       </PageSection>
-      <PageSection variant={PageSectionVariants.light}>
+      <PageSection variant="secondary">
         <Grid>
           <GridItem className="query-browser__toggle-graph-container">
             <ToggleGraph />

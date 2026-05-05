@@ -31,11 +31,10 @@ import {
   PageBreadcrumb,
   PageGroup,
   PageSection,
-  PageSectionVariants,
   Title,
   Tooltip,
 } from '@patternfly/react-core';
-import { sortable, Td } from '@patternfly/react-table';
+import { sortable, Td, Tr } from '@patternfly/react-table';
 import { find, includes, isEmpty } from 'lodash-es';
 import * as React from 'react';
 import { Helmet } from 'react-helmet';
@@ -256,22 +255,22 @@ const Details: React.FC<DetailsProps> = ({ loaded, loadError, targets }) => {
         <PageBreadcrumb>
           <Breadcrumb>
             <BreadcrumbItem>
-              <Link className="pf-v5-c-breadcrumb__link" to="/monitoring/targets">
+              <Link className="pf-v6-c-breadcrumb__link" to="/monitoring/targets">
                 {t('Targets')}
               </Link>
             </BreadcrumbItem>
             <BreadcrumbItem isActive>{t('Target details')}</BreadcrumbItem>
           </Breadcrumb>
         </PageBreadcrumb>
-        <PageSection variant={PageSectionVariants.light}>
+        <PageSection variant="secondary">
           <Title headingLevel="h1">
-            <div className="pf-v5-u-text-break-word">{scrapeUrl}</div>
+            <div className="pf-v6-u-text-break-word">{scrapeUrl}</div>
           </Title>
         </PageSection>
       </PageGroup>
       <Divider />
       <StatusBox data={target} label="target" loaded={loaded} loadError={loadError}>
-        <PageSection variant={PageSectionVariants.light}>
+        <PageSection variant="secondary">
           <Title headingLevel="h2">{t('Target details')}</Title>
           {isServiceMonitor && serviceMonitorsLoadError && (
             <WatchErrorAlert
@@ -368,7 +367,7 @@ const Row: React.FC<RowProps<Target>> = ({ obj }) => {
   const isPodMonitor: boolean = scrapePool?.includes(MonitorType.PodMonitor);
 
   return (
-    <>
+    <Tr>
       <Td className={tableClasses[0]}>
         <Link to={`./targets/${btoa(scrapeUrl)}`}>{scrapeUrl}</Link>
       </Td>
@@ -399,7 +398,7 @@ const Row: React.FC<RowProps<Target>> = ({ obj }) => {
       <Td className={tableClasses[5]}>
         {lastScrapeDuration ? `${(1000 * lastScrapeDuration).toFixed(1)} ms` : '-'}
       </Td>
-    </>
+    </Tr>
   );
 };
 

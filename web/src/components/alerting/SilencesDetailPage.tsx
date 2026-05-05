@@ -14,10 +14,10 @@ import {
   DropdownItem,
   Grid,
   GridItem,
+  Page,
   PageBreadcrumb,
   PageGroup,
   PageSection,
-  PageSectionVariants,
   Split,
   SplitItem,
   Title,
@@ -70,12 +70,13 @@ const SilencesDetailsPage_: React.FC<RouteComponentProps<{ id: string }>> = ({ m
         loaded={silences?.loaded}
         loadError={silences?.loadError}
       >
-        <PageGroup>
+        <Page>
+          <PageGroup>
           <PageBreadcrumb>
             <Breadcrumb className="monitoring-breadcrumbs">
               <BreadcrumbItem>
                 <Link
-                  className="pf-v5-c-breadcrumb__link"
+                  className="pf-v6-c-breadcrumb__link"
                   to={getSilencesUrl(perspective, namespace)}
                 >
                   {t('Silences')}
@@ -84,7 +85,7 @@ const SilencesDetailsPage_: React.FC<RouteComponentProps<{ id: string }>> = ({ m
               <BreadcrumbItem isActive>{t('Silence details')}</BreadcrumbItem>
             </Breadcrumb>
           </PageBreadcrumb>
-          <PageSection variant={PageSectionVariants.light}>
+          <PageSection variant="secondary">
             <Split>
               <SplitItem>
                 <Title headingLevel="h1">
@@ -104,7 +105,7 @@ const SilencesDetailsPage_: React.FC<RouteComponentProps<{ id: string }>> = ({ m
           </PageSection>
         </PageGroup>
         <Divider />
-        <PageSection variant={PageSectionVariants.light}>
+        <PageSection variant="secondary">
           <Title headingLevel="h2">{t('Silence details')}</Title>
           <Grid sm={12} md={6}>
             <GridItem>
@@ -178,10 +179,11 @@ const SilencesDetailsPage_: React.FC<RouteComponentProps<{ id: string }>> = ({ m
           </Grid>
         </PageSection>
         <Divider />
-        <PageSection variant={PageSectionVariants.light}>
+        <PageSection variant="secondary">
           <Title headingLevel="h2">{t('Firing alerts')}</Title>
           {alertsLoaded ? <SilencedAlertsList alerts={silence?.firingAlerts} /> : <LoadingInline />}
         </PageSection>
+        </Page>
       </StatusBox>
     </>
   );
@@ -194,7 +196,7 @@ const SilencedAlertsList_: React.FC<SilencedAlertsListProps> = ({ alerts, histor
   const [namespace] = useActiveNamespace();
 
   return _.isEmpty(alerts) ? (
-    <div className="pf-v5-u-text-align-center">{t('None found')}</div>
+    <div className="pf-v6-u-text-align-center">{t('None found')}</div>
   ) : (
     <Table variant={TableVariant.compact}>
       <Thead>
@@ -208,7 +210,7 @@ const SilencedAlertsList_: React.FC<SilencedAlertsListProps> = ({ alerts, histor
           <Tr key={i}>
             <Td>
               <Link
-                className="pf-v5-u-text-break-word"
+                className="pf-v6-u-text-break-word"
                 data-test="firing-alerts"
                 to={getAlertUrl(perspective, a, a.rule.id, namespace)}
               >

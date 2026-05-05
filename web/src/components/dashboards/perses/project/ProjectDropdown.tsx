@@ -10,10 +10,9 @@ import {
   MenuSearch,
   MenuSearchInput,
   MenuItem,
-  MenuList,
+  MenuItemProps,
   TextInput,
   EmptyStateActions,
-  EmptyStateHeader,
   EmptyStateFooter,
 } from '@patternfly/react-core';
 import fuzzysearch from 'fuzzysearch';
@@ -30,8 +29,7 @@ export const NoResults: React.FC<{
   return (
     <>
       <Divider />
-      <EmptyState>
-        <EmptyStateHeader titleText={<>{t('No projects found')}</>} headingLevel="h4" />
+      <EmptyState titleText={<>{t('No projects found')}</>} headingLevel="h4">
         <EmptyStateBody>{t('No results match the filter criteria.')}</EmptyStateBody>
         <EmptyStateFooter>
           <EmptyStateActions>
@@ -87,20 +85,18 @@ export const ProjectGroup: React.FC<{
     <>
       <Divider />
       <MenuGroup label={t('Projects')}>
-        <MenuList>
-          {options.map((option) => {
-            return (
-              <MenuItem
-                key={option.key}
-                itemId={option.key}
-                isSelected={selectedKey === option.key}
-                data-test="dropdown-menu-item-link"
-              >
-                {option.title}
-              </MenuItem>
-            );
-          })}
-        </MenuList>
+        {options.map((option) => {
+          return (
+            <MenuItem
+              key={option.key}
+              itemId={option.key}
+              isSelected={selectedKey === option.key}
+              data-test="dropdown-menu-item-link"
+            >
+              {option.title}
+            </MenuItem>
+          );
+        })}
       </MenuGroup>
     </>
   );
@@ -110,7 +106,7 @@ export const ProjectGroup: React.FC<{
 
 const ProjectMenu: React.FC<{
   setOpen: (isOpen: boolean) => void;
-  onSelect: (event: React.MouseEvent, itemId: string) => void;
+  onSelect: (event: React.MouseEvent, itemId: MenuItemProps['itemId']) => void;
   selected?: string;
   menuRef: React.MutableRefObject<HTMLDivElement>;
 }> = ({ setOpen, onSelect, selected, menuRef }) => {
@@ -159,7 +155,7 @@ const ProjectMenu: React.FC<{
     <Menu
       className="monitoring__project-dropdown__menu"
       ref={menuRef}
-      onSelect={(event: React.MouseEvent, itemId: string) => {
+      onSelect={(event: React.MouseEvent, itemId: MenuItemProps['itemId']) => {
         setOpen(false);
         onSelect(event, itemId);
       }}
