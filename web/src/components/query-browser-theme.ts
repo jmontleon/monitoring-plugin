@@ -1,4 +1,4 @@
-import { ChartThemeColor, ChartThemeDefinition, getCustomTheme } from '@patternfly/react-charts/victory';
+import { ChartThemeColor, ChartThemeDefinition, getCustomTheme } from '@patternfly/react-charts';
 import { t_color_gray_30 as globalBlack300 } from '@patternfly/react-tokens/dist/esm/t_color_gray_30';
 
 const pfDependentAxisTickLabels: Record<string, string | number> = {

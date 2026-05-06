@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { ChartBar, ChartLabel, ChartThemeColor, getCustomTheme } from '@patternfly/react-charts/victory';
+import { ChartBar, ChartLabel, ChartThemeColor, getCustomTheme } from '@patternfly/react-charts';
 
 import { useRefWidth } from '../utils/ref-width-hook';
 import { DataPoint, getInstantVectorStats } from './helpers';

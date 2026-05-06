@@ -32,7 +32,7 @@ import {
   DatasourceStoreProvider,
   VariableProviderWithQueryParams,
 } from '@perses-dev/dashboards';
-import { ChartThemeColor, getThemeColors } from '@patternfly/react-charts/victory';
+import { ChartThemeColor, getThemeColors } from '@patternfly/react-charts';
 import ErrorAlert from '../shared/error';
 import { usePatternFlyTheme } from './hooks/usePatternflyTheme';
 import { CachedDatasourceAPI } from './perses/datasource-api';
