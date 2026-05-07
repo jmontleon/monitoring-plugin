@@ -1,10 +1,8 @@
 import {
-	ChartThemeDefinition
-} from '@patternfly/react-charts';
-import {
+	ChartThemeDefinition,
 	ChartThemeColor,
 	getCustomTheme
-} from '@patternfly/react-charts/victory';
+} from '@patternfly/react-charts';
 import { t_temp_dev_tbd as globalBlack300 /* CODEMODS: you should update this color token, original v5 token was global_palette_black_300 */ } from "@patternfly/react-tokens/dist/esm/t_temp_dev_tbd";
 
 const pfDependentAxisTickLabels: Record<string, string | number> = {

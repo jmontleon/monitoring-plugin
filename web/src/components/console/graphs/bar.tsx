@@ -4,7 +4,7 @@ import {
 	ChartLabel,
 	ChartThemeColor,
 	getCustomTheme
-} from '@patternfly/react-charts/victory';
+} from '@patternfly/react-charts';
 
 import { useRefWidth } from '../utils/ref-width-hook';
 import { DataPoint, getInstantVectorStats } from './helpers';

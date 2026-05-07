@@ -18,7 +18,7 @@ import {
 	ChartLine,
 	ChartStack,
 	ChartVoronoiContainer
-} from '@patternfly/react-charts/victory';
+} from '@patternfly/react-charts';
 import {
   Alert,
   Button,

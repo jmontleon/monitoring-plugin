@@ -3,8 +3,6 @@ import {
   EmptyStateActions,
   EmptyStateBody,
   EmptyStateFooter,
-  EmptyStateHeader,
-  EmptyStateIcon,
   EmptyStateVariant,
   EmptyState,
   EmptyStateProps,
@@ -21,14 +19,8 @@ export const ConsoleEmptyState: React.FC<ConsoleEmptyStateProps> = ({
 }) => {
   const dataTest = props['data-test'] || 'console-empty-state';
   const variant = props.variant || EmptyStateVariant.xs;
-  const header = (title || Icon) && (
-    <EmptyStateHeader
-      data-test={`${dataTest}-title`}
-      {...(Icon ? { icon: <EmptyStateIcon icon={Icon} /> } : {})}
-      titleText={title}
-    />
-  );
-  const bodyClassName = classNames({ 'pf-v5-u-m-0': !header }); // Remove top margin if there's not a header
+  const hasHeader = !!(title || Icon);
+  const bodyClassName = classNames({ 'pf-v5-u-m-0': !hasHeader }); // Remove top margin if there's not a header
   const body = children && (
     <EmptyStateBody className={bodyClassName} data-test={`${dataTest}-body`}>
       {children}
@@ -49,8 +41,13 @@ export const ConsoleEmptyState: React.FC<ConsoleEmptyStateProps> = ({
     </EmptyStateFooter>
   );
   return (
-    <EmptyState variant={variant} data-test={dataTest} {...props}>
-      {header}
+    <EmptyState
+      variant={variant}
+      data-test={dataTest}
+      {...(Icon ? { icon: Icon } : {})}
+      {...(title ? { titleText: title } : {})}
+      {...props}
+    >
       {body}
       {footer}
     </EmptyState>

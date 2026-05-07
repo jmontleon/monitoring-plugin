@@ -9,7 +9,7 @@ import {
 	ChartLegend,
 	ChartTooltip,
 	ChartVoronoiContainer
-} from '@patternfly/react-charts/victory';
+} from '@patternfly/react-charts';
 import { Card, CardTitle, EmptyState, EmptyStateBody } from '@patternfly/react-core';
 import { createAlertsChartBars, formatDate, generateDateArray } from '../utils';
 import { getResizeObserver } from '@patternfly/react-core';
