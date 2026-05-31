@@ -275,9 +275,8 @@ describe('convertToAlerts', () => {
     });
 
     it('should mark alert as firing if ended less than 10 minutes ago', () => {
-      const recentTimestamp = nowSeconds - 840; // 14 minutes ago
-      // After padding (+300s), last timestamp will be 9 minutes ago (840-300=540s ago)
-      // which is < 10 minutes, so it should still be firing
+      const recentTimestamp = nowSeconds - 500; // ~8 minutes ago
+      // isResolved threshold is 2 * 300s = 600s. Since 500s < 600s, alert is still firing
 
       const prometheusResults: PrometheusResult[] = [
         {
