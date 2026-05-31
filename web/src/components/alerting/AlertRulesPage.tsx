@@ -11,7 +11,7 @@ import {
   useListPageFilter,
   VirtualizedTable,
 } from '@openshift-console/dynamic-plugin-sdk';
-import { sortable, Td } from '@patternfly/react-table';
+import { sortable, Td, Tr } from '@patternfly/react-table';
 import * as _ from 'lodash-es';
 import type { FC } from 'react';
 import { useMemo } from 'react';
@@ -26,7 +26,7 @@ import {
   RuleResource,
 } from '../utils';
 
-import { Flex, FlexItem, PageSection, Truncate } from '@patternfly/react-core';
+import { Flex, FlexItem, Page, Truncate } from '@patternfly/react-core';
 import {
   alertingRuleSource,
   AlertStateIcon,
@@ -91,7 +91,7 @@ const RuleTableRow: FC<RowProps<Rule>> = ({ obj }) => {
   const title: string = obj.annotations?.description || obj.annotations?.message;
 
   return (
-    <>
+    <Tr>
       <Td title={title} width={50}>
         <Flex spaceItems={{ default: 'spaceItemsNone' }} flexWrap={{ default: 'nowrap' }}>
           <FlexItem data-test={DataTestIDs.AlertingRuleResourceIcon}>
@@ -116,7 +116,7 @@ const RuleTableRow: FC<RowProps<Rule>> = ({ obj }) => {
       <Td title={title} width={15}>
         {alertingRuleSource(obj) === AlertSource.User ? t('User') : t('Platform')}
       </Td>
-    </>
+    </Tr>
   );
 };
 
@@ -195,7 +195,7 @@ const AlertRulesPage_: FC = () => {
   return (
     <>
       <DocumentTitle>{t('Alerting')}</DocumentTitle>
-      <PageSection hasBodyWrapper={false}>
+      <Page>
         <ListPageFilter
           data={staticData}
           labelFilter="observe-rules"
@@ -223,7 +223,7 @@ const AlertRulesPage_: FC = () => {
             }}
           />
         </div>
-      </PageSection>
+      </Page>
     </>
   );
 };

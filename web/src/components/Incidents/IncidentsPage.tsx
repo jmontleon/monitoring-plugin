@@ -341,7 +341,7 @@ const IncidentsPage = () => {
       });
   }, [isInitialized, incidentsActiveFilters.days, selectedGroupId]);
 
-  const onSelect = (_event, value) => {
+  const onSelect = (_event: React.MouseEvent<Element, MouseEvent> | undefined, value: string | number | undefined) => {
     if (value) {
       changeDaysFilter(value, dispatch, incidentsActiveFilters);
     }
@@ -473,10 +473,11 @@ const IncidentsPage = () => {
                       isOpen={filterTypeExpanded.filterType}
                       role="menu"
                       selected={incidentPageFilterTypeSelected}
+                      popperProps={{ appendTo: 'inline' }}
                       onOpenChange={(isOpen) =>
                         setFiltersExpanded((prev) => ({ ...prev, filterType: isOpen }))
                       }
-                      onSelect={(event, selection) => {
+                      onSelect={(event, selection: string | number | undefined) => {
                         dispatch(setIncidentPageFilterType({ incidentPageFilterType: selection }));
                         setFilterTypeExpanded((prev) => ({ ...prev, filterType: false }));
                       }}
@@ -596,6 +597,7 @@ const IncidentsPage = () => {
                     selected={incidentsActiveFilters.days[0]}
                     onSelect={onSelect}
                     onOpenChange={(isOpen) => setDaysFilterIsExpanded(isOpen)}
+                    popperProps={{ appendTo: 'inline' }}
                     toggle={(toggleRef) => (
                       <MenuToggle
                         ref={toggleRef}

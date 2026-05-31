@@ -262,8 +262,9 @@ export const SilenceDropdown: FC<SilenceDropdownProps> = ({ silence, toggleText 
             onClick={setIsOpen}
             isExpanded={isOpen}
             data-test={DataTestIDs.KebabDropdownButton}
+            icon={toggleText ? undefined : <EllipsisVIcon />}
           >
-            {toggleText || <EllipsisVIcon />}
+            {toggleText || undefined}
           </MenuToggle>
         )}
       >
@@ -306,7 +307,7 @@ export const ExpireSilenceModal: FC<ExpireSilenceModalProps> = ({
   };
 
   return (
-    <Modal isOpen={isOpen} position="top" title={t('Expire silence')} variant={ModalVariant.small}>
+    <Modal isOpen={isOpen} position="top" variant={ModalVariant.small}>
       <ModalHeader title={t('Expire Silence')} />
       <ModalBody>
         {t('Are you sure you want to expire this silence?')}

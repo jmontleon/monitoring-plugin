@@ -55,7 +55,7 @@ export const IncidentAlertStateIcon: React.FC<IncidentAlertStateIconProps> = ({
   const { icon, tooltip } = getIconAndTooltip();
 
   if (showTooltip) {
-    return <Tooltip content={tooltip}>{icon}</Tooltip>;
+    return <Tooltip appendTo="inline" content={tooltip}>{icon}</Tooltip>;
   }
 
   return icon;
@@ -110,7 +110,7 @@ export const GroupedAlertStateIcon: React.FC<GroupedAlertStateIconProps> = ({
   const { icon, tooltip } = getIconAndTooltip();
 
   if (showTooltip) {
-    return <Tooltip content={tooltip}>{icon}</Tooltip>;
+    return <Tooltip appendTo="inline" content={tooltip}>{icon}</Tooltip>;
   }
 
   return icon;

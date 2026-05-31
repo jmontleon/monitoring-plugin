@@ -40,6 +40,7 @@ import {
   HelperText,
   HelperTextItem,
   TextInputGroup,
+  TextInputGroupMain,
   TextInputGroupUtilities,
   ValidatedOptions,
 } from '@patternfly/react-core';
@@ -504,14 +505,14 @@ export const PromQLExpressionInput: FC<PromQLExpressionInputProps> = ({
   return (
     <Form>
       <FormGroup>
-        <TextInputGroup validated={errorMessage ? ValidatedOptions.error : undefined}>
-          <div style={{ display: 'flex', alignItems: 'center', flexGrow: 1, gap: '0.5rem' }}>
+        <TextInputGroup {...(errorMessage ? { validated: ValidatedOptions.error } : {})}>
+          <TextInputGroupMain style={{ display: 'flex', alignItems: 'center', flexGrow: 1, gap: '0.5rem' }}>
             <div
               ref={containerRef}
               onBlur={handleBlur}
               style={{ width: '100%', marginTop: t_global_spacer_xs.var }}
             />
-          </div>
+          </TextInputGroupMain>
           <TextInputGroupUtilities>
             <Button
               variant="plain"

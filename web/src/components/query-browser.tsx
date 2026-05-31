@@ -39,7 +39,6 @@ import {
   Split,
   SplitItem,
   TextInput,
-  Title,
   Tooltip,
 } from '@patternfly/react-core';
 import { ChartLineIcon } from '@patternfly/react-icons';
@@ -111,11 +110,8 @@ const CHART_HEIGHT = 200;
 const GraphEmptyState: FC<GraphEmptyStateProps> = ({ children, title }) => (
   <div>
     <EmptyState
-      titleText={
-        <Title headingLevel="h2" size="md">
-          {title}
-        </Title>
-      }
+      titleText={title}
+      headingLevel="h2"
       icon={ChartLineIcon}
       variant={EmptyStateVariant.full}
     >
@@ -174,7 +170,7 @@ const SpanControls: FC<SpanControlsProps> = memo(
             <InputGroupItem>
               <Dropdown
                 isOpen={isOpen}
-                onSelect={setClosed}
+                onSelect={() => setClosed()}
                 toggle={(toggleRef: Ref<MenuToggleElement>) => (
                   <MenuToggle
                     ref={toggleRef}
@@ -184,7 +180,7 @@ const SpanControls: FC<SpanControlsProps> = memo(
                     data-test={DataTestIDs.MetricGraphTimespanDropdown}
                   />
                 )}
-                popperProps={{ position: 'right' }}
+                popperProps={{ placement: 'bottom-end' }}
               >
                 <DropdownList>{dropdownItems}</DropdownList>
               </Dropdown>

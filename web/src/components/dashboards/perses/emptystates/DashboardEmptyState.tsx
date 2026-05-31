@@ -1,5 +1,5 @@
 import { ReactElement } from 'react';
-import { Title, EmptyState, EmptyStateBody, Bullseye } from '@patternfly/react-core';
+import { EmptyState, EmptyStateBody, Bullseye } from '@patternfly/react-core';
 import { ListIcon } from '@patternfly/react-icons';
 
 import { useTranslation } from 'react-i18next';
@@ -11,11 +11,8 @@ export function DashboardEmptyState(): ReactElement {
   return (
     <Bullseye>
       <EmptyState
-        titleText={
-          <Title headingLevel="h2" size="lg">
-            {t('No Dashboard Available in Selected Project')}
-          </Title>
-        }
+        headingLevel="h2"
+        titleText={t('No Dashboard Available in Selected Project')}
         icon={ListIcon}
       >
         <EmptyStateBody>

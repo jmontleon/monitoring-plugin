@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
 const PF_THEME_DARK_CLASS_V6 = 'pf-v6-theme-dark';
-const PF_THEME_DARK_CLASS_V5 = 'pf-v5-theme-dark';
+const PF_THEME_DARK_CLASS_V5 = 'pf-v6-theme-dark';
 const PF_THEME_DARK_CLASS_V4 = 'pf-theme-dark';
 
 /**

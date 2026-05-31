@@ -23,9 +23,8 @@ const KebabDropdown: FC<{ dropdownItems: any[] }> = ({ dropdownItems }) => {
           variant="plain"
           onClick={setIsOpen}
           isExpanded={isOpen}
-        >
-          <EllipsisVIcon />
-        </MenuToggle>
+          icon={<EllipsisVIcon />}
+        />
       )}
       shouldFocusToggleOnSelect
     >

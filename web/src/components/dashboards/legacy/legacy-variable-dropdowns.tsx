@@ -94,11 +94,11 @@ export const evaluateVariableTemplate = (
 
 const LegacyDashboardsVariableOption = ({ value, isSelected, ...rest }) =>
   isIntervalVariable(String(value)) ? (
-    <Tooltip content={value}>
-      <SelectOption value={value} isSelected={isSelected || false}>
-        Auto interval
-      </SelectOption>
-    </Tooltip>
+    <SelectOption value={value} isSelected={isSelected || false} {...rest}>
+      <Tooltip content={value}>
+        <span>Auto interval</span>
+      </Tooltip>
+    </SelectOption>
   ) : (
     <SelectOption value={value} isSelected={isSelected || false} {...rest}>
       {value === MONITORING_DASHBOARDS_VARIABLE_ALL_OPTION_KEY ? 'All' : value}
@@ -305,8 +305,8 @@ const LegacyDashboardsVariableDropdown: FC<VariableDropdownProps> = ({ id, name 
           {isError ? (
             <Select
               toggle={(toggleRef: Ref<MenuToggleElement>) => (
-                <MenuToggle ref={toggleRef} isDisabled={true} onClick={(e) => e.preventDefault()}>
-                  <RedExclamationCircleIcon /> {t('Error loading options')}
+                <MenuToggle ref={toggleRef} isDisabled={true} onClick={(e) => e.preventDefault()} icon={<RedExclamationCircleIcon />}>
+                  {t('Error loading options')}
                 </MenuToggle>
               )}
             />

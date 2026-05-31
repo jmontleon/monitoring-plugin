@@ -82,17 +82,14 @@ const DashboardPageHeader: React.FunctionComponent<{ dashboardDisplayName?: stri
 
   return (
     <Stack>
-      <StackItem>
-        <DashboardBreadCrumb dashboardDisplayName={dashboardDisplayName} />
+      <StackItem component={<DashboardBreadCrumb dashboardDisplayName={dashboardDisplayName} />}>
         <ListPageHeader
           title={t('Dashboards')}
           helpText={t('View and manage dashboards.')}
           hideFavoriteButton={hideFavBtn}
         />
       </StackItem>
-      <StackItem>
-        <Divider inset={{ default: 'insetMd' }} />
-      </StackItem>
+      <StackItem component={<Divider inset={{ default: 'insetMd' }} />} />
     </Stack>
   );
 };

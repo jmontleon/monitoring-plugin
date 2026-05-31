@@ -132,40 +132,37 @@ const IncidentsChart = ({
       style={{ overflow: 'visible' }}
       data-test={DataTestIDs.IncidentsChart.Card}
     >
-      <div
-        ref={containerRef}
-        style={{ position: 'relative' }}
-        data-test={DataTestIDs.IncidentsChart.ChartContainer}
-      >
-        <CardHeader>
-          <Flex spaceItems={{ default: 'spaceItemsMd' }}>
+      <CardHeader>
+        <Flex spaceItems={{ default: 'spaceItemsMd' }}>
+          <FlexItem>
+            <CardTitle data-test={DataTestIDs.IncidentsChart.Title}>
+              {t('Incidents Timeline')}
+            </CardTitle>
+          </FlexItem>
+          {lastRefreshTime && (
             <FlexItem>
-              <CardTitle data-test={DataTestIDs.IncidentsChart.Title}>
-                {t('Incidents Timeline')}
-              </CardTitle>
+              <span className="pf-v6-u-text-color-subtle">
+                {t('Last updated at')} {timeFormatter.format(new Date(lastRefreshTime))}
+              </span>
             </FlexItem>
-            {lastRefreshTime && (
-              <FlexItem>
-                <span className="pf-v6-u-text-color-subtle">
-                  {t('Last updated at')} {timeFormatter.format(new Date(lastRefreshTime))}
-                </span>
-              </FlexItem>
-            )}
-          </Flex>
-        </CardHeader>
-        {isLoading ? (
+          )}
+        </Flex>
+      </CardHeader>
+      {isLoading ? (
+        <CardBody>
           <Bullseye>
             <Spinner
               aria-label="incidents-chart-spinner"
               data-test={DataTestIDs.IncidentsChart.LoadingSpinner}
             />
           </Bullseye>
-        ) : (
-          <CardBody
-            style={{
-              height: chartContainerHeight,
-              width: '100%',
-            }}
+        </CardBody>
+      ) : (
+        <CardBody>
+          <div
+            ref={containerRef}
+            style={{ position: 'relative', height: chartContainerHeight, width: '100%' }}
+            data-test={DataTestIDs.IncidentsChart.ChartContainer}
           >
             <Chart
               containerComponent={
@@ -275,9 +272,9 @@ const IncidentsChart = ({
                 })}
               </ChartGroup>
             </Chart>
-          </CardBody>
-        )}
-      </div>
+          </div>
+        </CardBody>
+      )}
     </Card>
   );
 };

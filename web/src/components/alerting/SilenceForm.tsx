@@ -6,6 +6,7 @@ import {
   Checkbox,
   DescriptionList,
   DescriptionListDescription,
+  DescriptionListGroup,
   Divider,
   Form,
   FormGroup,
@@ -15,13 +16,14 @@ import {
   HelperText,
   HelperTextItem,
   HelperTextItemVariant,
-  Icon,
   MenuToggle,
   MenuToggleElement,
+  Page,
   PageSection,
   Select,
   SelectList,
   SelectOption,
+  SelectOptionProps,
   TextArea,
   TextInput,
   TextInputProps,
@@ -115,14 +117,18 @@ const NegativeMatcherHelp = () => {
 
   return (
     <DescriptionList>
-      <DescriptionListDescription>
-        {t('Select the negative matcher option to update the label value to a not equals matcher.')}
-      </DescriptionListDescription>
-      <DescriptionListDescription>
-        {t(
-          'If both the RegEx and negative matcher options are selected, the label value must not match the regular expression.',
-        )}
-      </DescriptionListDescription>
+      <DescriptionListGroup>
+        <DescriptionListDescription>
+          {t('Select the negative matcher option to update the label value to a not equals matcher.')}
+        </DescriptionListDescription>
+      </DescriptionListGroup>
+      <DescriptionListGroup>
+        <DescriptionListDescription>
+          {t(
+            'If both the RegEx and negative matcher options are selected, the label value must not match the regular expression.',
+          )}
+        </DescriptionListDescription>
+      </DescriptionListGroup>
     </DescriptionList>
   );
 };
@@ -306,7 +312,7 @@ const SilenceForm_: FC<SilenceFormProps> = ({ defaults, Info, title, isNamespace
   ));
 
   return (
-    <>
+    <Page>
       <DocumentTitle>{title}</DocumentTitle>
       <PageSection hasBodyWrapper={false}>
         <Title headingLevel="h1">{title}</Title>
@@ -349,8 +355,8 @@ const SilenceForm_: FC<SilenceFormProps> = ({ defaults, Info, title, isNamespace
                 <Select
                   data-test={DataTestIDs.SilencesPageFormTestIDs.SilenceFor}
                   isOpen={isOpen}
-                  onSelect={(_event: MouseEvent | ChangeEvent, value: string) => {
-                    setDuration(value);
+                  onSelect={(_event: MouseEvent | ChangeEvent, value: SelectOptionProps['value']) => {
+                    setDuration(value as string);
                     setClosed();
                   }}
                   toggle={(toggleRef: Ref<MenuToggleElement>) => (
@@ -557,11 +563,7 @@ const SilenceForm_: FC<SilenceFormProps> = ({ defaults, Info, title, isNamespace
 
           <FormGroup>
             <Button
-              icon={
-                <Icon isInline size="lg" iconSize="md">
-                  <PlusCircleIcon />
-                </Icon>
-              }
+              icon={<PlusCircleIcon />}
               onClick={addMatcher}
               type="button"
               variant="link"
@@ -641,7 +643,7 @@ const SilenceForm_: FC<SilenceFormProps> = ({ defaults, Info, title, isNamespace
           </ActionGroup>
         </Form>
       </PageSection>
-    </>
+    </Page>
   );
 };
 

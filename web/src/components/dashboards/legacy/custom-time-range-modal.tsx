@@ -79,7 +79,6 @@ const CustomTimeRangeModal: FC<CustomTimeRangeModalProps> = ({
     <Modal
       isOpen={isOpen}
       position="top"
-      title={t('Custom time range')}
       onClose={setClosed}
       variant={ModalVariant.small}
     >

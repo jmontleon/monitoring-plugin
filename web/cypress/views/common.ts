@@ -27,7 +27,7 @@ export const commonPages = {
   bellIconClickAlert: (alert: string) => {
     cy.log('commonPages.bellIconClickAlert');
     cy.get(
-      '.pf-v6-c-notification-drawer__list-item-header, .pf-v5-c-notification-drawer__list-item-header',
+      '.pf-v6-c-notification-drawer__list-item-header, .pf-v6-c-notification-drawer__list-item-header',
     )
       .contains(alert)
       .click();

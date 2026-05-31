@@ -106,7 +106,8 @@ export const IncidentsTable = () => {
             style={{
               height: '150px',
             }}
-            icon={SearchIcon}
+            icon={<SearchIcon />}
+            titleText={t('No incident selected.')}
           >
             <EmptyStateBody>
               <Bullseye>{t('No incident selected.')}</Bullseye>
@@ -129,9 +130,8 @@ export const IncidentsTable = () => {
                   aria-label={areAllRowsExpanded() ? 'Collapse all rows' : 'Expand all rows'}
                   isDisabled={!alertsTableData || alertsTableData.length === 0}
                   style={{ padding: '0.25rem' }}
-                >
-                  {areAllRowsExpanded() ? <AngleDownIcon /> : <AngleRightIcon />}
-                </Button>
+                  icon={areAllRowsExpanded() ? <AngleDownIcon /> : <AngleRightIcon />}
+                />
               </Th>
               <Th width={30}>{columnNames.component}</Th>
               <Th>{columnNames.severity}</Th>

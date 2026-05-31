@@ -257,11 +257,11 @@ Cypress.Commands.add('assertNamespace', (namespace: string, exists: boolean) => 
 Cypress.Commands.add('checkForAlertRecursively', (attemptsLeft = 24) => {
   cy.get('body', { timeout: 10000 }).then(($body) => {
     if (
-      $body.find('.pf-v5-c-alert, .pf-v6-c-alert').length > 0 &&
+      $body.find('.pf-v6-c-alert, .pf-v6-c-alert').length > 0 &&
       $body.text().includes('Web console update is available')
     ) {
       cy.log('Web console update alert found');
-      cy.get('.pf-v5-c-alert, .pf-v6-c-alert')
+      cy.get('.pf-v6-c-alert, .pf-v6-c-alert')
         .contains('Web console update is available')
         .should('exist');
     } else if (attemptsLeft > 0) {

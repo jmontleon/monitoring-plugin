@@ -362,9 +362,10 @@ export const ToggleGraph: FC = () => {
           type="button"
           onClick={toggle}
           variant="link"
+          icon={icon}
           data-test={DataTestIDs.MetricHideShowGraphButton}
         >
-          {icon} {hideGraphs ? t('Show graph') : t('Hide graph')}
+          {hideGraphs ? t('Show graph') : t('Hide graph')}
         </Button>
       </FlexItem>
     </Flex>

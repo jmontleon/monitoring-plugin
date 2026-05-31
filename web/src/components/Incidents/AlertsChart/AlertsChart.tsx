@@ -117,42 +117,43 @@ const AlertsChart = ({ theme }: { theme: 'light' | 'dark' }) => {
       style={{ overflow: 'visible' }}
       data-test={DataTestIDs.AlertsChart.Card}
     >
-      <div ref={containerRef} data-test={DataTestIDs.AlertsChart.ChartContainer}>
-        <CardHeader>
-          <Flex spaceItems={{ default: 'spaceItemsMd' }}>
+      <CardHeader>
+        <Flex spaceItems={{ default: 'spaceItemsMd' }}>
+          <FlexItem>
+            <CardTitle data-test={DataTestIDs.AlertsChart.Title}>
+              {t('Alerts Timeline')}
+            </CardTitle>
+          </FlexItem>
+          {incidentsLastRefreshTime && (
             <FlexItem>
-              <CardTitle data-test={DataTestIDs.AlertsChart.Title}>
-                {t('Alerts Timeline')}
-              </CardTitle>
+              <span className="pf-v6-u-text-color-subtle">
+                {t('Last updated at')} {timeFormatter.format(new Date(incidentsLastRefreshTime))}
+              </span>
             </FlexItem>
-            {incidentsLastRefreshTime && (
-              <FlexItem>
-                <span className="pf-v6-u-text-color-subtle">
-                  {t('Last updated at')} {timeFormatter.format(new Date(incidentsLastRefreshTime))}
-                </span>
-              </FlexItem>
-            )}
-          </Flex>
-        </CardHeader>
-        {!selectedIncidentIsVisible || isEmpty(incidentsActiveFilters.groupId) ? (
-          <EmptyState
-            variant="lg"
-            style={{
-              height: '250px',
-            }}
-            data-test={DataTestIDs.AlertsChart.EmptyState}
-          >
-            <EmptyStateBody>
-              {t('To view alerts, select an incident from the chart above or from the filters.')}
-            </EmptyStateBody>
-          </EmptyState>
-        ) : (
-          <CardBody
-            style={{
-              height: chartContainerHeight,
-              width: '100%',
-            }}
-          >
+          )}
+        </Flex>
+      </CardHeader>
+      {!selectedIncidentIsVisible || isEmpty(incidentsActiveFilters.groupId) ? (
+        <EmptyState
+          variant="lg"
+          titleText=""
+          style={{
+            height: '250px',
+          }}
+          data-test={DataTestIDs.AlertsChart.EmptyState}
+        >
+          <EmptyStateBody>
+            {t('To view alerts, select an incident from the chart above or from the filters.')}
+          </EmptyStateBody>
+        </EmptyState>
+      ) : (
+        <CardBody
+          style={{
+            height: chartContainerHeight,
+            width: '100%',
+          }}
+        >
+          <div ref={containerRef} data-test={DataTestIDs.AlertsChart.ChartContainer}>
             <Chart
               containerComponent={
                 <ChartVoronoiContainer
@@ -252,9 +253,9 @@ const AlertsChart = ({ theme }: { theme: 'light' | 'dark' }) => {
                 })}
               </ChartGroup>
             </Chart>
-          </CardBody>
-        )}
-      </div>
+          </div>
+        </CardBody>
+      )}
     </Card>
   );
 };

@@ -30,34 +30,36 @@ const IncidentsDetailsRowTable = ({ alerts }: IncidentsDetailsRowTableProps) => 
         )
         .map((alertDetails: IncidentsDetailsAlert, rowIndex) => {
           return (
-            <Tr key={rowIndex}>
-              <Td dataLabel="expanded-details-alertname">
-                <ResourceIcon kind={RuleResource.kind} />
-                <Link
-                  to={getRuleUrl(perspective, alertDetails?.rule)}
-                  onClick={() => setNamespace(ALL_NAMESPACES_KEY)}
-                >
-                  {alertDetails.alertname}
-                </Link>
-              </Td>
-              <Td dataLabel="expanded-details-namespace">{alertDetails.namespace || '---'}</Td>
-              <Td dataLabel="expanded-details-severity">
-                <SeverityBadge severity={alertDetails.severity} />
-              </Td>
-              <Td dataLabel="expanded-details-firingstart">
-                <Timestamp timestamp={String(alertDetails.alertsStartFiring * 1000)} />
-              </Td>
-              <Td dataLabel="expanded-details-firingend">
-                {!alertDetails.resolved ? (
-                  '---'
-                ) : (
-                  <Timestamp timestamp={String(alertDetails.alertsEndFiring * 1000)} />
-                )}
-              </Td>
-              <Td dataLabel="expanded-details-alertstate">
-                <IncidentAlertStateIcon alertDetails={alertDetails} />
-              </Td>
-            </Tr>
+            <Tbody key={rowIndex}>
+              <Tr>
+                <Td dataLabel="expanded-details-alertname">
+                  <ResourceIcon kind={RuleResource.kind} />
+                  <Link
+                    to={getRuleUrl(perspective, alertDetails?.rule)}
+                    onClick={() => setNamespace(ALL_NAMESPACES_KEY)}
+                  >
+                    {alertDetails.alertname}
+                  </Link>
+                </Td>
+                <Td dataLabel="expanded-details-namespace">{alertDetails.namespace || '---'}</Td>
+                <Td dataLabel="expanded-details-severity">
+                  <SeverityBadge severity={alertDetails.severity} />
+                </Td>
+                <Td dataLabel="expanded-details-firingstart">
+                  <Timestamp timestamp={String(alertDetails.alertsStartFiring * 1000)} />
+                </Td>
+                <Td dataLabel="expanded-details-firingend">
+                  {!alertDetails.resolved ? (
+                    '---'
+                  ) : (
+                    <Timestamp timestamp={String(alertDetails.alertsEndFiring * 1000)} />
+                  )}
+                </Td>
+                <Td dataLabel="expanded-details-alertstate">
+                  <IncidentAlertStateIcon alertDetails={alertDetails} />
+                </Td>
+              </Tr>
+            </Tbody>
           );
         });
     }
@@ -77,18 +79,22 @@ const IncidentsDetailsRowTable = ({ alerts }: IncidentsDetailsRowTableProps) => 
           <Th>{t('State')}</Th>
         </Tr>
       </Thead>
-      <Tbody>
-        {!alerts ? (
-          <Bullseye>
-            <Spinner
-              aria-label="incidents-chart-spinner"
-              data-test={DataTestIDs.IncidentsDetailsTable.LoadingSpinner}
-            />
-          </Bullseye>
-        ) : (
-          sortedAndMappedAlerts
-        )}
-      </Tbody>
+      {!alerts ? (
+        <Tbody>
+          <Tr>
+            <Td colSpan={6}>
+              <Bullseye>
+                <Spinner
+                  aria-label="incidents-chart-spinner"
+                  data-test={DataTestIDs.IncidentsDetailsTable.LoadingSpinner}
+                />
+              </Bullseye>
+            </Td>
+          </Tr>
+        </Tbody>
+      ) : (
+        sortedAndMappedAlerts
+      )}
     </Table>
   );
 };

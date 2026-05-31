@@ -45,7 +45,7 @@ export const ConsoleEmptyState: FC<ConsoleEmptyStateProps> = ({
 ConsoleEmptyState.displayName = 'ConsoleEmptyState';
 
 type ConsoleEmptyStateProps = Partial<EmptyStateProps> & {
-  className?: string;
+  headerClassName?: string;
   'data-test'?: string;
   Icon?: ComponentType;
   primaryActions?: ReactElement[];

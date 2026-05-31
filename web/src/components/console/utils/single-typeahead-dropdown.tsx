@@ -203,7 +203,7 @@ export const SingleTypeaheadDropdown: React.FC<SingleTypeaheadDropdownProps> = (
 
   const onSelect = (
     _event: React.MouseEvent<Element, MouseEvent> | undefined,
-    value: string | number | undefined,
+    value: SelectOptionProps['value'] | undefined,
   ) => {
     if (enableCreateNew && value === CREATE_NEW) {
       if (!selectOptions.some((item) => item.value === filterValue)) {

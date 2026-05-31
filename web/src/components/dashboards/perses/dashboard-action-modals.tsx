@@ -117,8 +117,8 @@ export const RenameActionModal = ({ dashboard, isOpen, onClose }: ActionModalPro
     >
       <ModalHeader title={t('Rename Dashboard')} labelId="rename-modal-title" />
       <FormProvider {...form}>
-        <form onSubmit={form.handleSubmit(processForm)}>
-          <ModalBody id="rename-modal-box">
+        <ModalBody id="rename-modal-box">
+          <form id="rename-modal-form" onSubmit={form.handleSubmit(processForm)}>
             <Controller
               control={form.control}
               name="dashboardName"
@@ -153,24 +153,25 @@ export const RenameActionModal = ({ dashboard, isOpen, onClose }: ActionModalPro
                 </FormGroup>
               )}
             />
-          </ModalBody>
-          <ModalFooter>
-            <Button
-              key="rename-modal-btn-rename"
-              variant="primary"
-              type="submit"
-              isDisabled={
-                !(form.watch('dashboardName') || '')?.trim() || updateDashboardMutation.isPending
-              }
-              isLoading={updateDashboardMutation.isPending}
-            >
-              {updateDashboardMutation.isPending ? t('Renaming...') : t('Rename')}
-            </Button>
-            <Button key="rename-modal-btn-cancel" variant="link" onClick={handleClose}>
-              {t('Cancel')}
-            </Button>
-          </ModalFooter>
-        </form>
+          </form>
+        </ModalBody>
+        <ModalFooter>
+          <Button
+            key="rename-modal-btn-rename"
+            variant="primary"
+            type="submit"
+            form="rename-modal-form"
+            isDisabled={
+              !(form.watch('dashboardName') || '')?.trim() || updateDashboardMutation.isPending
+            }
+            isLoading={updateDashboardMutation.isPending}
+          >
+            {updateDashboardMutation.isPending ? t('Renaming...') : t('Rename')}
+          </Button>
+          <Button key="rename-modal-btn-cancel" variant="link" onClick={handleClose}>
+            {t('Cancel')}
+          </Button>
+        </ModalFooter>
       </FormProvider>
     </Modal>
   );
@@ -382,8 +383,8 @@ export const DuplicateActionModal = ({ dashboard, isOpen, onClose }: ActionModal
         </ModalBody>
       ) : (
         <FormProvider {...form}>
-          <form onSubmit={form.handleSubmit(processForm)}>
-            <ModalBody>
+          <ModalBody>
+            <form id="duplicate-modal-form" onSubmit={form.handleSubmit(processForm)}>
               <Stack hasGutter>
                 <StackItem>
                   <Controller
@@ -465,28 +466,29 @@ export const DuplicateActionModal = ({ dashboard, isOpen, onClose }: ActionModal
                   />
                 </StackItem>
               </Stack>
-            </ModalBody>
-            <ModalFooter>
-              <Button
-                key="duplicate-modal-btn-duplicate"
-                variant="primary"
-                type="submit"
-                isDisabled={
-                  !(form.watch('dashboardName') || '')?.trim() ||
-                  !(form.watch('projectName') || '')?.trim() ||
-                  !hasEditableProject ||
-                  isSchemaLoading ||
-                  createDashboardMutation.isPending
-                }
-                isLoading={createDashboardMutation.isPending || isSchemaLoading}
-              >
-                {t('Duplicate')}
-              </Button>
-              <Button key="duplicate-modal-btn-cancel" variant="link" onClick={handleClose}>
-                {t('Cancel')}
-              </Button>
-            </ModalFooter>
-          </form>
+            </form>
+          </ModalBody>
+          <ModalFooter>
+            <Button
+              key="duplicate-modal-btn-duplicate"
+              variant="primary"
+              type="submit"
+              form="duplicate-modal-form"
+              isDisabled={
+                !(form.watch('dashboardName') || '')?.trim() ||
+                !(form.watch('projectName') || '')?.trim() ||
+                !hasEditableProject ||
+                isSchemaLoading ||
+                createDashboardMutation.isPending
+              }
+              isLoading={createDashboardMutation.isPending || isSchemaLoading}
+            >
+              {t('Duplicate')}
+            </Button>
+            <Button key="duplicate-modal-btn-cancel" variant="link" onClick={handleClose}>
+              {t('Cancel')}
+            </Button>
+          </ModalFooter>
         </FormProvider>
       )}
     </Modal>

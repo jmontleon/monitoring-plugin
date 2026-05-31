@@ -77,68 +77,70 @@ const AggregateAlertTableRow: AggregateAlertTableRowProps = ({
   const firstAlert = aggregatedAlert?.alerts?.[0];
 
   return (
-    <Tbody key={title} isExpanded={isExpanded} role="rowgroup">
-      <Tr>
-        <Td
-          expand={{
-            rowIndex,
-            isExpanded,
-            onToggle: (event, rowIndex, isOpen) => setIsExpanded(isOpen),
-            expandId: 'expand-interfaces-list',
-          }}
-          data-test={DataTestIDs.AlertingRuleArrow}
-        />
-        <Td title={title}>
-          <Flex spaceItems={{ default: 'spaceItemsNone' }} flexWrap={{ default: 'nowrap' }}>
-            <FlexItem data-test={DataTestIDs.AlertingRuleResourceIcon}>
-              <ResourceIcon kind={RuleResource.kind} />
-            </FlexItem>
-            <FlexItem>
-              <Link
-                to={getRuleUrl(perspective, firstAlert?.rule, namespace)}
-                data-test-id="alert-resource-link"
-                data-test={DataTestIDs.AlertingRuleResourceLink}
-              >
-                {aggregatedAlert.name}
-              </Link>
-            </FlexItem>
-          </Flex>
-        </Td>
-        <Td title={title} data-test={DataTestIDs.AlertingRuleSeverityBadge}>
-          <SeverityBadge severity={aggregatedAlert.severity} />
-        </Td>
-        <Td title={title} data-test={DataTestIDs.AlertingRuleTotalAlertsBadge}>
-          <Badge key={1} isRead>
-            {filteredAlerts.length}
-          </Badge>
-        </Td>
-        <Td title={title} data-test={DataTestIDs.AlertingRuleStateBadge}>
-          {filteredStates.map((state) => (
-            <AlertState state={state} key={state} />
-          ))}
-        </Td>
-      </Tr>
-      <Tr isExpanded={isExpanded}>
-        <Td colSpan={isACMPerspective ? 6 : 5}>
-          <ExpandableRowContent>
-            <Table>
-              <Thead>
-                <Tr>
-                  {columns.map((column) => (
-                    <Th key={column.id} {...column?.props}>
-                      {column.title}
-                    </Th>
-                  ))}
-                </Tr>
-              </Thead>
-              {filteredAlerts.map((alert) => (
-                <AlertTableRow alert={alert} key={alert.activeAt} />
-              ))}
-            </Table>
-          </ExpandableRowContent>
-        </Td>
-      </Tr>
-    </Tbody>
+    <Table isNested>
+      <Tbody key={title} isExpanded={isExpanded} role="rowgroup">
+        <Tr>
+          <Td
+            expand={{
+              rowIndex,
+              isExpanded,
+              onToggle: (event, rowIndex, isOpen) => setIsExpanded(isOpen),
+              expandId: 'expand-interfaces-list',
+            }}
+            data-test={DataTestIDs.AlertingRuleArrow}
+          />
+          <Td title={title}>
+            <Flex spaceItems={{ default: 'spaceItemsNone' }} flexWrap={{ default: 'nowrap' }}>
+              <FlexItem data-test={DataTestIDs.AlertingRuleResourceIcon}>
+                <ResourceIcon kind={RuleResource.kind} />
+              </FlexItem>
+              <FlexItem>
+                <Link
+                  to={getRuleUrl(perspective, firstAlert?.rule, namespace)}
+                  data-test-id="alert-resource-link"
+                  data-test={DataTestIDs.AlertingRuleResourceLink}
+                >
+                  {aggregatedAlert.name}
+                </Link>
+              </FlexItem>
+            </Flex>
+          </Td>
+          <Td title={title} data-test={DataTestIDs.AlertingRuleSeverityBadge}>
+            <SeverityBadge severity={aggregatedAlert.severity} />
+          </Td>
+          <Td title={title} data-test={DataTestIDs.AlertingRuleTotalAlertsBadge}>
+            <Badge key={1} isRead>
+              {filteredAlerts.length}
+            </Badge>
+          </Td>
+          <Td title={title} data-test={DataTestIDs.AlertingRuleStateBadge}>
+            {filteredStates.map((state) => (
+              <AlertState state={state} key={state} />
+            ))}
+          </Td>
+        </Tr>
+        <Tr isExpanded={isExpanded}>
+          <Td colSpan={isACMPerspective ? 6 : 5}>
+            <ExpandableRowContent>
+              <Table>
+                <Thead>
+                  <Tr>
+                    {columns.map((column) => (
+                      <Th key={column.id} {...column?.props}>
+                        {column.title}
+                      </Th>
+                    ))}
+                  </Tr>
+                </Thead>
+                {filteredAlerts.map((alert) => (
+                  <AlertTableRow alert={alert} key={alert.activeAt} />
+                ))}
+              </Table>
+            </ExpandableRowContent>
+          </Td>
+        </Tr>
+      </Tbody>
+    </Table>
   );
 };
 

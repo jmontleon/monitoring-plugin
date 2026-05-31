@@ -5,10 +5,11 @@ import { useDashboardsData } from './hooks/useDashboardsData';
 import {
   Button,
   EmptyState,
+  EmptyStateActions,
   EmptyStateBody,
+  EmptyStateFooter,
   EmptyStateVariant,
   Pagination,
-  Title,
   Tooltip,
 } from '@patternfly/react-core';
 import { DataView } from '@patternfly/react-data-view/dist/dynamic/DataView';
@@ -410,27 +411,32 @@ const DashboardsTable: React.FunctionComponent<DashboardsTableProps> = ({
           />
         </>
       ) : (
-        <EmptyState variant={EmptyStateVariant.sm}>
-          <Title
-            headingLevel="h4"
-            size="lg"
-            data-test={listPersesDashboardsDataTestIDs.EmptyStateTitle}
-          >
-            {hasFiltersApplied ? t('No results found') : t('No dashboards found')}
-          </Title>
+        <EmptyState
+          variant={EmptyStateVariant.sm}
+          headingLevel="h4"
+          titleText={
+            <span data-test={listPersesDashboardsDataTestIDs.EmptyStateTitle}>
+              {hasFiltersApplied ? t('No results found') : t('No dashboards found')}
+            </span>
+          }
+        >
           <EmptyStateBody data-test={listPersesDashboardsDataTestIDs.EmptyStateBody}>
             {hasFiltersApplied
               ? t('No results match the filter criteria. Clear filters to show results.')
               : t('No Perses dashboards are currently available in this project.')}
           </EmptyStateBody>
           {hasFiltersApplied && (
-            <Button
-              onClick={clearAllFilters}
-              className="pf-c-button pf-m-link"
-              data-test={listPersesDashboardsDataTestIDs.ClearAllFiltersButton}
-            >
-              {t('Clear all filters')}
-            </Button>
+            <EmptyStateFooter>
+              <EmptyStateActions>
+                <Button
+                  onClick={clearAllFilters}
+                  className="pf-c-button pf-m-link"
+                  data-test={listPersesDashboardsDataTestIDs.ClearAllFiltersButton}
+                >
+                  {t('Clear all filters')}
+                </Button>
+              </EmptyStateActions>
+            </EmptyStateFooter>
           )}
         </EmptyState>
       )}

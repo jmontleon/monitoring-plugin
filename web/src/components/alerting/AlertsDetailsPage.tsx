@@ -495,8 +495,8 @@ const AlertStateHelp: FC = () => {
   return (
     <DescriptionList isCompact>
       <DescriptionListGroup>
-        <DescriptionListTerm>
-          <AlertStateIcon state={AlertStates.Pending} /> <strong>{t('Pending: ')}</strong>
+        <DescriptionListTerm icon={<AlertStateIcon state={AlertStates.Pending} />}>
+          {' '}<strong>{t('Pending: ')}</strong>
         </DescriptionListTerm>
         <DescriptionListDescription>
           {t(
@@ -505,8 +505,8 @@ const AlertStateHelp: FC = () => {
         </DescriptionListDescription>
       </DescriptionListGroup>
       <DescriptionListGroup>
-        <DescriptionListTerm>
-          <AlertStateIcon state={AlertStates.Firing} /> <strong>{t('Firing: ')}</strong>
+        <DescriptionListTerm icon={<AlertStateIcon state={AlertStates.Firing} />}>
+          {' '}<strong>{t('Firing: ')}</strong>
         </DescriptionListTerm>
         <DescriptionListDescription>
           {t(
@@ -515,8 +515,8 @@ const AlertStateHelp: FC = () => {
         </DescriptionListDescription>
       </DescriptionListGroup>
       <DescriptionListGroup>
-        <DescriptionListTerm>
-          <AlertStateIcon state={AlertStates.Silenced} /> <strong>{t('Silenced: ')}</strong>
+        <DescriptionListTerm icon={<AlertStateIcon state={AlertStates.Silenced} />}>
+          {' '}<strong>{t('Silenced: ')}</strong>
         </DescriptionListTerm>
         <DescriptionListDescription>
           {t(

@@ -103,10 +103,8 @@ export const TimespanDropdown: FC = () => {
         endTime={defaultEndTime}
       />
       <Stack>
-        <StackItem>
-          <label htmlFor="monitoring-time-range-dropdown">{t('Time range')}</label>
-        </StackItem>
-        <StackItem data-test={LegacyDashboardPageTestIDs.TimeRangeDropdown}>
+        <StackItem component={<label htmlFor="monitoring-time-range-dropdown">{t('Time range')}</label>} />
+        <StackItem data-test={LegacyDashboardPageTestIDs.TimeRangeDropdown} component={
           <SimpleSelect
             id="monitoring-time-range-dropdown"
             initialOptions={initialOptions}
@@ -118,7 +116,7 @@ export const TimespanDropdown: FC = () => {
             placeholder={t('Last {{count}} minute', { count: 30 })}
             data-test={LegacyDashboardPageTestIDs.TimeRangeDropdownOptions}
           />
-        </StackItem>
+        } />
       </Stack>
     </>
   );
@@ -142,17 +140,15 @@ export const PollIntervalDropdown: FC = () => {
 
   return (
     <Stack>
-      <StackItem>
-        <label htmlFor="refresh-interval-dropdown">{t('Refresh interval')}</label>
-      </StackItem>
-      <StackItem data-test={LegacyDashboardPageTestIDs.PollIntervalDropdown}>
+      <StackItem component={<label htmlFor="refresh-interval-dropdown">{t('Refresh interval')}</label>} />
+      <StackItem data-test={LegacyDashboardPageTestIDs.PollIntervalDropdown} component={
         <DropDownPollInterval
           id="refresh-interval-dropdown"
           setInterval={setInterval}
           selectedInterval={selectedInterval}
           data-test={LegacyDashboardPageTestIDs.PollIntervalDropdownOptions}
         />
-      </StackItem>
+      } />
     </Stack>
   );
 };

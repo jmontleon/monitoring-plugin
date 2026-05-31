@@ -35,7 +35,7 @@ import {
   Title,
   Tooltip,
 } from '@patternfly/react-core';
-import { sortable, Td } from '@patternfly/react-table';
+import { sortable, Td, Tr } from '@patternfly/react-table';
 import { find, includes, isEmpty } from 'lodash-es';
 import type { FC } from 'react';
 import { createContext, useContext, memo, useMemo, useState, useCallback } from 'react';
@@ -358,7 +358,7 @@ const Row: FC<RowProps<Target>> = ({ obj }) => {
   const isPodMonitor: boolean = scrapePool?.includes(MonitorType.PodMonitor);
 
   return (
-    <>
+    <Tr>
       <Td>
         <Link to={`${btoa(scrapeUrl)}`}>{scrapeUrl}</Link>
       </Td>
@@ -392,18 +392,18 @@ const Row: FC<RowProps<Target>> = ({ obj }) => {
         <Timestamp timestamp={lastScrape} />
       </Td>
       <Td>{lastScrapeDuration ? `${(1000 * lastScrapeDuration).toFixed(1)} ms` : '-'}</Td>
-    </>
+    </Tr>
   );
 };
 
-type ListProps = {
+type TargetListProps = {
   data: Target[];
   loaded: boolean;
   loadError: string;
   unfilteredData: Target[];
 };
 
-const List: FC<ListProps> = ({ data, loaded, loadError, unfilteredData }) => {
+const TargetList: FC<TargetListProps> = ({ data, loaded, loadError, unfilteredData }) => {
   const { t } = useTranslation(process.env.I18N_NAMESPACE);
 
   const columns = useMemo<TableColumn<Target>[]>(
@@ -546,7 +546,7 @@ const ListPage: FC<ListPageProps> = ({ loaded, loadError, targets }) => {
           onFilterChange={onFilterChange}
           rowFilters={rowFilters}
         />
-        <List
+        <TargetList
           data={filteredData ?? []}
           loaded={loaded}
           loadError={loadError}

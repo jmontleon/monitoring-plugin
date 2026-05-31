@@ -393,7 +393,7 @@ const PanelsRow: FC<PanelsRowProps> = ({ row, perspective }) => {
     <Flex direction={{ default: 'column' }} data-test-id={`panel-${_.kebabCase(row?.title)}`}>
       {showButton && (
         <FlexItem>
-          <ExpandableSectionToggle isExpanded={isExpanded} onToggle={toggleIsExpanded}>
+          <ExpandableSectionToggle isExpanded={isExpanded} onToggle={(_event, _isExpanded) => toggleIsExpanded()}>
             <span style={{ fontSize: t_global_font_size_heading_h2.var }}>{row.title}</span>
           </ExpandableSectionToggle>
         </FlexItem>

@@ -16,7 +16,6 @@ const ProjectMenuToggle = (props: {
   const { menu, isOpen, shortCut, title, onToggle, disabled, menuRef, className } = props;
 
   const toggleRef = useRef(null);
-  const containerRef = useRef(null);
 
   const handleMenuKeys = (event) => {
     if (
@@ -80,15 +79,11 @@ const ProjectMenuToggle = (props: {
   );
 
   return (
-    <div ref={containerRef}>
+    <div>
       <Popper
         trigger={toggle}
         popper={menu}
-        direction="down"
-        position="left"
-        appendTo={containerRef.current}
         isVisible={isOpen}
-        enableFlip={false}
       />
     </div>
   );

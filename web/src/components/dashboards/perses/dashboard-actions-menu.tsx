@@ -46,6 +46,7 @@ export const DashboardActionsMenu: React.FunctionComponent = () => {
       isOpen={isDropdownOpen}
       onSelect={onSelect}
       onOpenChange={(open: boolean) => setIsDropdownOpen(open)}
+      popperProps={{ appendTo: 'inline' }}
       toggle={(toggleRef: React.Ref<MenuToggleElement>) => (
         <MenuToggle
           ref={toggleRef}
@@ -84,6 +85,7 @@ export const DashboardActionsMenu: React.FunctionComponent = () => {
       {!permissionsLoading && !hasEditableProject ? (
         <Tooltip
           content={t('To create dashboards, contact your cluster administrator for permission.')}
+          popperProps={{ appendTo: 'inline' }}
         >
           <span style={{ cursor: 'not-allowed' }}>{splitButton}</span>
         </Tooltip>

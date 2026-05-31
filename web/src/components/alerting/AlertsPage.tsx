@@ -6,7 +6,7 @@ import {
   RowFilter,
   useListPageFilter,
 } from '@openshift-console/dynamic-plugin-sdk';
-import { Flex, PageSection } from '@patternfly/react-core';
+import { Flex, Page } from '@patternfly/react-core';
 import { Table, TableGridBreakpoint, Th, Thead, Tr } from '@patternfly/react-table';
 import * as _ from 'lodash-es';
 import { type FC } from 'react';
@@ -135,7 +135,7 @@ const AlertsPage_: FC = () => {
   return (
     <>
       <DocumentTitle>{t('Alerting')}</DocumentTitle>
-      <PageSection hasBodyWrapper={false} type="subnav">
+      <Page>
         <Flex>
           <ListPageFilter
             data={staticData}
@@ -180,7 +180,7 @@ const AlertsPage_: FC = () => {
           <EmptyBox customMessage={t('No alerts found')} />
         )}
         {!loaded && <LoadingBox />}
-      </PageSection>
+      </Page>
     </>
   );
 };

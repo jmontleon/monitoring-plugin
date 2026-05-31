@@ -286,9 +286,7 @@ export const SeverityHelp: FC = () => {
   return (
     <DescriptionList isCompact>
       <DescriptionListGroup>
-        <DescriptionListTerm>
-          <SeverityBadge severity={AlertSeverity.Critical} />
-        </DescriptionListTerm>
+        <DescriptionListTerm icon={<SeverityBadge severity={AlertSeverity.Critical} />} />
         <DescriptionListDescription>
           {t(
             'The condition that triggered the alert could have a critical impact. The alert requires immediate attention when fired and is typically paged to an individual or to a critical response team.',
@@ -296,9 +294,7 @@ export const SeverityHelp: FC = () => {
         </DescriptionListDescription>
       </DescriptionListGroup>
       <DescriptionListGroup>
-        <DescriptionListTerm>
-          <SeverityBadge severity={AlertSeverity.Warning} />
-        </DescriptionListTerm>
+        <DescriptionListTerm icon={<SeverityBadge severity={AlertSeverity.Warning} />} />
         <DescriptionListDescription>
           {t(
             'The alert provides a warning notification about something that might require attention in order to prevent a problem from occurring. Warnings are typically routed to a ticketing system for non-immediate review.',
@@ -306,25 +302,19 @@ export const SeverityHelp: FC = () => {
         </DescriptionListDescription>
       </DescriptionListGroup>
       <DescriptionListGroup>
-        <DescriptionListTerm>
-          <SeverityBadge severity={AlertSeverity.Info} />
-        </DescriptionListTerm>
+        <DescriptionListTerm icon={<SeverityBadge severity={AlertSeverity.Info} />} />
         <DescriptionListDescription>
           {t('The alert is provided for informational purposes only.')}
         </DescriptionListDescription>
       </DescriptionListGroup>
       <DescriptionListGroup>
-        <DescriptionListTerm>
-          <SeverityBadge severity={AlertSeverity.None} />
-        </DescriptionListTerm>
+        <DescriptionListTerm icon={<SeverityBadge severity={AlertSeverity.None} />} />
         <DescriptionListDescription>
           {t('The alert has no defined severity.')}
         </DescriptionListDescription>
       </DescriptionListGroup>
       <DescriptionListGroup>
-        <DescriptionListTerm>
-          <SeverityBadge severity="Custom" />
-        </DescriptionListTerm>
+        <DescriptionListTerm icon={<SeverityBadge severity="Custom" />} />
         <DescriptionListDescription>
           {t('You can also create custom severity definitions for user workload alerts.')}
         </DescriptionListDescription>

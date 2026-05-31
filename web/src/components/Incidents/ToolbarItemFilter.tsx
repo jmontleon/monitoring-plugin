@@ -78,33 +78,33 @@ const IncidentFilterToolbarItem: React.FC<IncidentFilterToolbarItemProps> = ({
   };
 
   return (
-    <ToolbarItem>
-      <ToolbarFilter
-        showToolbarItem={showToolbarItem}
-        labels={translateLabels(incidentsActiveFilters[getFilterKey(categoryName)])}
-        deleteLabel={(category, chip) => {
-          if (typeof category === 'string' && typeof chip === 'string') {
-            const originalValue = reverseTranslateLabel(chip);
-            onDeleteIncidentFilterChip(
-              categoryName,
-              originalValue,
-              incidentsActiveFilters,
-              dispatch,
-            );
-            if (categoryName === 'Incident ID') {
-              dispatch(setAlertsAreLoading({ alertsAreLoading: true }));
-            }
-          }
-        }}
-        deleteLabelGroup={() => {
-          onDeleteGroupIncidentFilterChip(incidentsActiveFilters, dispatch, categoryName);
+    <ToolbarFilter
+      showToolbarItem={showToolbarItem}
+      labels={translateLabels(incidentsActiveFilters[getFilterKey(categoryName)])}
+      deleteLabel={(category, chip) => {
+        if (typeof category === 'string' && typeof chip === 'string') {
+          const originalValue = reverseTranslateLabel(chip);
+          onDeleteIncidentFilterChip(
+            categoryName,
+            originalValue,
+            incidentsActiveFilters,
+            dispatch,
+          );
           if (categoryName === 'Incident ID') {
             dispatch(setAlertsAreLoading({ alertsAreLoading: true }));
           }
-        }}
-        categoryName={t(categoryName)}
-        data-test={`${DataTestIDs.IncidentsPage.FilterChip}-${categoryName.toLowerCase()}`}
-      >
+        }
+      }}
+      deleteLabelGroup={() => {
+        onDeleteGroupIncidentFilterChip(incidentsActiveFilters, dispatch, categoryName);
+        if (categoryName === 'Incident ID') {
+          dispatch(setAlertsAreLoading({ alertsAreLoading: true }));
+        }
+      }}
+      categoryName={t(categoryName)}
+      data-test={`${DataTestIDs.IncidentsPage.FilterChip}-${categoryName.toLowerCase()}`}
+    >
+      <ToolbarItem>
         <Select
           id={`${categoryName}-select`.toLowerCase()}
           role="menu"
@@ -148,6 +148,7 @@ const IncidentFilterToolbarItem: React.FC<IncidentFilterToolbarItemProps> = ({
             </MenuToggle>
           )}
           shouldFocusToggleOnSelect
+          popperProps={{ appendTo: 'inline' }}
         >
           <SelectList
             data-test={`${
@@ -172,8 +173,8 @@ const IncidentFilterToolbarItem: React.FC<IncidentFilterToolbarItemProps> = ({
             ))}
           </SelectList>
         </Select>
-      </ToolbarFilter>
-    </ToolbarItem>
+      </ToolbarItem>
+    </ToolbarFilter>
   );
 };
 

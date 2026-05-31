@@ -104,7 +104,7 @@ export const ProjectGroup: React.FC<{
 
 const ProjectMenu: React.FC<{
   setOpen: (isOpen: boolean) => void;
-  onSelect: (event: React.MouseEvent, itemId: string) => void;
+  onSelect: (event: React.MouseEvent, itemId: string | number) => void;
   selected?: string;
   menuRef: React.MutableRefObject<HTMLDivElement>;
 }> = ({ setOpen, onSelect, selected, menuRef }) => {
@@ -155,7 +155,7 @@ const ProjectMenu: React.FC<{
     <Menu
       ref={menuRef}
       className="co-namespace-dropdown__menu"
-      onSelect={(event: React.MouseEvent, itemId: string) => {
+      onSelect={(event: React.MouseEvent, itemId: string | number) => {
         setOpen(false);
         onSelect(event, itemId);
       }}

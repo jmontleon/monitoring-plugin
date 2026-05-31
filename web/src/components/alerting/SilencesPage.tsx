@@ -16,7 +16,7 @@ import {
   Checkbox,
   Flex,
   FlexItem,
-  PageSection,
+  Page,
   Alert as PFAlert,
 } from '@patternfly/react-core';
 import { sortable } from '@patternfly/react-table';
@@ -174,7 +174,7 @@ const SilencesPage_: FC = () => {
   return (
     <>
       <DocumentTitle>{t('Alerting')}</DocumentTitle>
-      <PageSection hasBodyWrapper={false}>
+      <Page>
         <SelectedSilencesContext.Provider value={{ selectedSilences, setSelectedSilences }}>
           <Flex>
             <FlexItem>
@@ -228,7 +228,7 @@ const SilencesPage_: FC = () => {
             />
           </div>
         </SelectedSilencesContext.Provider>
-      </PageSection>
+      </Page>
     </>
   );
 };
