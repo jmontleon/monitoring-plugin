@@ -17,7 +17,6 @@ import {
   PageBreadcrumb,
   PageGroup,
   PageSection,
-  PageSectionVariants,
   Split,
   SplitItem,
   Title,
@@ -75,7 +74,7 @@ const SilencesDetailsPage_: React.FC<RouteComponentProps<{ id: string }>> = ({ m
             <Breadcrumb className="monitoring-breadcrumbs">
               <BreadcrumbItem>
                 <Link
-                  className="pf-v5-c-breadcrumb__link"
+                  className="pf-v6-c-breadcrumb__link"
                   to={getSilencesUrl(perspective, namespace)}
                 >
                   {t('Silences')}
@@ -84,7 +83,7 @@ const SilencesDetailsPage_: React.FC<RouteComponentProps<{ id: string }>> = ({ m
               <BreadcrumbItem isActive>{t('Silence details')}</BreadcrumbItem>
             </Breadcrumb>
           </PageBreadcrumb>
-          <PageSection variant={PageSectionVariants.light}>
+          <PageSection variant="default">
             <Split>
               <SplitItem>
                 <Title headingLevel="h1">
@@ -104,84 +103,88 @@ const SilencesDetailsPage_: React.FC<RouteComponentProps<{ id: string }>> = ({ m
           </PageSection>
         </PageGroup>
         <Divider />
-        <PageSection variant={PageSectionVariants.light}>
-          <Title headingLevel="h2">{t('Silence details')}</Title>
-          <Grid sm={12} md={6}>
-            <GridItem>
-              <DescriptionList>
-                {silence?.name && (
+        <PageGroup>
+          <PageSection variant="default">
+            <Title headingLevel="h2">{t('Silence details')}</Title>
+            <Grid sm={12} md={6}>
+              <GridItem>
+                <DescriptionList>
+                  {silence?.name && (
+                    <DescriptionListGroup>
+                      <DescriptionListTerm>{t('Name')}</DescriptionListTerm>
+                      <DescriptionListDescription>{silence?.name}</DescriptionListDescription>
+                    </DescriptionListGroup>
+                  )}
                   <DescriptionListGroup>
-                    <DescriptionListTerm>{t('Name')}</DescriptionListTerm>
-                    <DescriptionListDescription>{silence?.name}</DescriptionListDescription>
+                    <DescriptionListTerm>{t('Matchers')}</DescriptionListTerm>
+                    <DescriptionListDescription data-test="label-list">
+                      {_.isEmpty(silence?.matchers) ? (
+                        <div className="text-muted">{t('No matchers')}</div>
+                      ) : (
+                        <SilenceMatchersList silence={silence} />
+                      )}
+                    </DescriptionListDescription>
                   </DescriptionListGroup>
-                )}
-                <DescriptionListGroup>
-                  <DescriptionListTerm>{t('Matchers')}</DescriptionListTerm>
-                  <DescriptionListDescription data-test="label-list">
-                    {_.isEmpty(silence?.matchers) ? (
-                      <div className="text-muted">{t('No matchers')}</div>
-                    ) : (
-                      <SilenceMatchersList silence={silence} />
-                    )}
-                  </DescriptionListDescription>
-                </DescriptionListGroup>
-                <DescriptionListGroup>
-                  <DescriptionListTerm>{t('State')}</DescriptionListTerm>
-                  <DescriptionListDescription>
-                    <SilenceState silence={silence} />
-                  </DescriptionListDescription>
-                </DescriptionListGroup>
-                <DescriptionListGroup>
-                  <DescriptionListTerm>{t('Last updated at')}</DescriptionListTerm>
-                  <DescriptionListDescription>
-                    <Timestamp timestamp={silence?.updatedAt} />
-                  </DescriptionListDescription>
-                </DescriptionListGroup>
-              </DescriptionList>
-            </GridItem>
-            <GridItem>
-              <DescriptionList>
-                <DescriptionListGroup>
-                  <DescriptionListTerm>{t('Starts at')}</DescriptionListTerm>
-                  <DescriptionListDescription>
-                    <Timestamp timestamp={silence?.startsAt} />
-                  </DescriptionListDescription>
-                </DescriptionListGroup>
-                <DescriptionListGroup>
-                  <DescriptionListTerm>{t('Ends at')}</DescriptionListTerm>
-                  <DescriptionListDescription>
-                    <Timestamp timestamp={silence?.endsAt} />
-                  </DescriptionListDescription>
-                </DescriptionListGroup>
-                <DescriptionListGroup>
-                  <DescriptionListTerm>{t('Created by')}</DescriptionListTerm>
-                  <DescriptionListDescription>
-                    {silence?.createdBy || '-'}
-                  </DescriptionListDescription>
-                </DescriptionListGroup>
-                <DescriptionListGroup>
-                  <DescriptionListTerm>{t('Comment')}</DescriptionListTerm>
-                  <DescriptionListDescription>{silence?.comment || '-'}</DescriptionListDescription>
-                </DescriptionListGroup>
-                <DescriptionListGroup>
-                  <DescriptionListTerm>{t('Firing alerts')}</DescriptionListTerm>
-                  <DescriptionListDescription>
-                    {alertsLoaded ? (
-                      <SeverityCounts alerts={silence?.firingAlerts} />
-                    ) : (
-                      <LoadingInline />
-                    )}
-                  </DescriptionListDescription>
-                </DescriptionListGroup>
-              </DescriptionList>
-            </GridItem>
-          </Grid>
-        </PageSection>
+                  <DescriptionListGroup>
+                    <DescriptionListTerm>{t('State')}</DescriptionListTerm>
+                    <DescriptionListDescription>
+                      <SilenceState silence={silence} />
+                    </DescriptionListDescription>
+                  </DescriptionListGroup>
+                  <DescriptionListGroup>
+                    <DescriptionListTerm>{t('Last updated at')}</DescriptionListTerm>
+                    <DescriptionListDescription>
+                      <Timestamp timestamp={silence?.updatedAt} />
+                    </DescriptionListDescription>
+                  </DescriptionListGroup>
+                </DescriptionList>
+              </GridItem>
+              <GridItem>
+                <DescriptionList>
+                  <DescriptionListGroup>
+                    <DescriptionListTerm>{t('Starts at')}</DescriptionListTerm>
+                    <DescriptionListDescription>
+                      <Timestamp timestamp={silence?.startsAt} />
+                    </DescriptionListDescription>
+                  </DescriptionListGroup>
+                  <DescriptionListGroup>
+                    <DescriptionListTerm>{t('Ends at')}</DescriptionListTerm>
+                    <DescriptionListDescription>
+                      <Timestamp timestamp={silence?.endsAt} />
+                    </DescriptionListDescription>
+                  </DescriptionListGroup>
+                  <DescriptionListGroup>
+                    <DescriptionListTerm>{t('Created by')}</DescriptionListTerm>
+                    <DescriptionListDescription>
+                      {silence?.createdBy || '-'}
+                    </DescriptionListDescription>
+                  </DescriptionListGroup>
+                  <DescriptionListGroup>
+                    <DescriptionListTerm>{t('Comment')}</DescriptionListTerm>
+                    <DescriptionListDescription>{silence?.comment || '-'}</DescriptionListDescription>
+                  </DescriptionListGroup>
+                  <DescriptionListGroup>
+                    <DescriptionListTerm>{t('Firing alerts')}</DescriptionListTerm>
+                    <DescriptionListDescription>
+                      {alertsLoaded ? (
+                        <SeverityCounts alerts={silence?.firingAlerts} />
+                      ) : (
+                        <LoadingInline />
+                      )}
+                    </DescriptionListDescription>
+                  </DescriptionListGroup>
+                </DescriptionList>
+              </GridItem>
+            </Grid>
+          </PageSection>
+        </PageGroup>
         <Divider />
-        <PageSection variant={PageSectionVariants.light}>
-          <Title headingLevel="h2">{t('Firing alerts')}</Title>
-          {alertsLoaded ? <SilencedAlertsList alerts={silence?.firingAlerts} /> : <LoadingInline />}
-        </PageSection>
+        <PageGroup>
+          <PageSection variant="default">
+            <Title headingLevel="h2">{t('Firing alerts')}</Title>
+            {alertsLoaded ? <SilencedAlertsList alerts={silence?.firingAlerts} /> : <LoadingInline />}
+          </PageSection>
+        </PageGroup>
       </StatusBox>
     </>
   );
@@ -194,7 +197,7 @@ const SilencedAlertsList_: React.FC<SilencedAlertsListProps> = ({ alerts, histor
   const [namespace] = useActiveNamespace();
 
   return _.isEmpty(alerts) ? (
-    <div className="pf-v5-u-text-align-center">{t('None found')}</div>
+    <div className="pf-v6-u-text-align-center">{t('None found')}</div>
   ) : (
     <Table variant={TableVariant.compact}>
       <Thead>
@@ -208,7 +211,7 @@ const SilencedAlertsList_: React.FC<SilencedAlertsListProps> = ({ alerts, histor
           <Tr key={i}>
             <Td>
               <Link
-                className="pf-v5-u-text-break-word"
+                className="pf-v6-u-text-break-word"
                 data-test="firing-alerts"
                 to={getAlertUrl(perspective, a, a.rule.id, namespace)}
               >

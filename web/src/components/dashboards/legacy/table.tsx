@@ -1,7 +1,6 @@
 import { PrometheusEndpoint, PrometheusResponse } from '@openshift-console/dynamic-plugin-sdk';
 import {
   EmptyState,
-  EmptyStateBody,
   EmptyStateVariant,
   PerPageOptions,
 } from '@patternfly/react-core';
@@ -152,9 +151,7 @@ const Table: React.FC<Props> = ({ customDataSource, panel, pollInterval, queries
   }
   if (_.isEmpty(data)) {
     return (
-      <EmptyState variant={EmptyStateVariant.xs}>
-        <EmptyStateBody>{t('No data found')}</EmptyStateBody>
-      </EmptyState>
+      <EmptyState variant={EmptyStateVariant.xs} titleText={t('No data found')} />
     );
   }
 

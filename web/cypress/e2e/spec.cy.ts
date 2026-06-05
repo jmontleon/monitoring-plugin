@@ -212,7 +212,7 @@ describe('Monitoring: Alerts', () => {
     // Add comment and submit
     cy.byTestID('silence-comment').type(SILENCE_COMMENT);
     cy.get('button[type=submit]').click();
-    cy.get('.pf-v5-c-alert').should('not.exist');
+    cy.get('.pf-v6-c-alert').should('not.exist');
 
     // After creating the Silence, should be redirected to its details page
     shouldBeWatchdogSilencePage();

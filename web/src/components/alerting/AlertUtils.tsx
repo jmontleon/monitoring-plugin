@@ -277,8 +277,8 @@ export const SeverityHelp: React.FC = () => {
   return (
     <DescriptionList isCompact>
       <DescriptionListGroup>
-        <DescriptionListTerm>
-          <SeverityIcon severity={AlertSeverity.Critical} /> <strong>{t('Critical: ')}</strong>
+        <DescriptionListTerm icon={<SeverityIcon severity={AlertSeverity.Critical} />}>
+          <strong>{t('Critical: ')}</strong>
         </DescriptionListTerm>
         <DescriptionListDescription>
           {t(
@@ -287,8 +287,8 @@ export const SeverityHelp: React.FC = () => {
         </DescriptionListDescription>
       </DescriptionListGroup>
       <DescriptionListGroup>
-        <DescriptionListTerm>
-          <SeverityIcon severity={AlertSeverity.Warning} /> <strong>{t('Warning: ')}</strong>
+        <DescriptionListTerm icon={<SeverityIcon severity={AlertSeverity.Warning} />}>
+          <strong>{t('Warning: ')}</strong>
         </DescriptionListTerm>
         <DescriptionListDescription>
           {t(
@@ -297,16 +297,16 @@ export const SeverityHelp: React.FC = () => {
         </DescriptionListDescription>
       </DescriptionListGroup>
       <DescriptionListGroup>
-        <DescriptionListTerm>
-          <SeverityIcon severity={AlertSeverity.Info} /> <strong>{t('Info: ')}</strong>
+        <DescriptionListTerm icon={<SeverityIcon severity={AlertSeverity.Info} />}>
+          <strong>{t('Info: ')}</strong>
         </DescriptionListTerm>
         <DescriptionListDescription>
           {t('The alert is provided for informational purposes only.')}
         </DescriptionListDescription>
       </DescriptionListGroup>
       <DescriptionListGroup>
-        <DescriptionListTerm>
-          <SeverityIcon severity={AlertSeverity.None} /> <strong>{t('None: ')}</strong>
+        <DescriptionListTerm icon={<SeverityIcon severity={AlertSeverity.None} />}>
+          <strong>{t('None: ')}</strong>
         </DescriptionListTerm>
         <DescriptionListDescription>
           {t('The alert has no defined severity.')}

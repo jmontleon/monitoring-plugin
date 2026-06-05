@@ -83,11 +83,7 @@ const ProjectMenuToggle = (props: {
       <Popper
         trigger={toggle}
         popper={menu}
-        direction="down"
-        position="left"
-        appendTo={containerRef.current}
         isVisible={isOpen}
-        enableFlip={false}
       />
     </div>
   );

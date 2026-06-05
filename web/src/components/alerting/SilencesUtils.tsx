@@ -17,6 +17,8 @@ import {
   MenuToggle,
   MenuToggleElement,
   Modal,
+  ModalBody,
+  ModalHeader,
   ModalVariant,
   Panel,
   PanelMain,
@@ -48,13 +50,13 @@ import { LoadingInline } from '../console/console-shared/src/components/loading/
 import { Td } from '@patternfly/react-table';
 
 export const tableSilenceClasses = [
-  'pf-v5-c-table__action', // Checkbox
+  'pf-v6-c-table__action', // Checkbox
   'pf-u-w-50 pf-u-w-33-on-sm', // Name
   'pf-m-hidden pf-m-visible-on-sm', // Firing alerts
   '', // State
   'pf-m-hidden pf-m-visible-on-sm', // Creator
   'pf-m-hidden pf-m-visible-on-sm', // Cluster
-  'dropdown-kebab-pf pf-v5-c-table__action',
+  'dropdown-kebab-pf pf-v6-c-table__action',
 ];
 
 export const SilenceTableRow: React.FC<SilenceTableRowProps> = ({ obj, showCheckbox }) => {
@@ -119,7 +121,7 @@ export const SilenceTableRow: React.FC<SilenceTableRowProps> = ({ obj, showCheck
       <Td className={tableSilenceClasses[2]}>
         <SeverityCounts alerts={firingAlerts} />
       </Td>
-      <Td className={classNames(tableSilenceClasses[3], 'pf-v5-u-text-break-word')}>
+      <Td className={classNames(tableSilenceClasses[3], 'pf-v6-u-text-break-word')}>
         <SilenceState silence={obj} />
         {state === SilenceStates.Pending && (
           <StateTimestamp text={t('Starts')} timestamp={startsAt} />
@@ -226,9 +228,8 @@ const SilenceDropdown_: React.FC<SilenceDropdownProps> = ({ history, silence, to
     <>
       <Dropdown
         isOpen={isOpen}
-        onSelect={setClosed}
+        onSelect={() => setClosed()}
         data-test="silence-actions"
-        popperProps={{ position: 'right' }}
         onOpenChange={(isOpen: boolean) => (isOpen ? setIsOpen() : setClosed())}
         toggle={(toggleRef: React.Ref<MenuToggleElement>) => (
           <MenuToggle
@@ -237,8 +238,9 @@ const SilenceDropdown_: React.FC<SilenceDropdownProps> = ({ history, silence, to
             variant={toggleText ? 'default' : 'plain'}
             onClick={setIsOpen}
             isExpanded={isOpen}
+            icon={!toggleText ? <EllipsisVIcon /> : undefined}
           >
-            {toggleText || <EllipsisVIcon />}
+            {toggleText || undefined}
           </MenuToggle>
         )}
       >
@@ -284,41 +286,42 @@ const ExpireSilenceModal: React.FC<ExpireSilenceModalProps> = ({
     <Modal
       isOpen={isOpen}
       position="top"
-      showClose={false}
-      title={t('Expire silence')}
       variant={ModalVariant.small}
     >
-      <Flex direction={{ default: 'column' }}>
-        <FlexItem>{t('Are you sure you want to expire this silence?')}</FlexItem>
+      <ModalHeader title={t('Expire silence')} />
+      <ModalBody>
         <Flex direction={{ default: 'column' }}>
-          <FlexItem>
-            {errorMessage && (
-              <PFAlert isInline title={t('An error occurred')} variant="danger">
-                <Panel isScrollable>
-                  <PanelMain maxHeight="100px">
-                    <PanelMainBody className="pf-v5-u-text-break-word monitoring__pre-line">
-                      {errorMessage}
-                    </PanelMainBody>
-                  </PanelMain>
-                </Panel>
-              </PFAlert>
-            )}
-          </FlexItem>
-          <Flex>
-            <FlexItem>{isInProgress && <LoadingInline />}</FlexItem>
-            <FlexItem align={{ default: 'alignRight' }}>
-              <Button variant="secondary" onClick={setClosed}>
-                {t('Cancel')}
-              </Button>
-            </FlexItem>
+          <FlexItem>{t('Are you sure you want to expire this silence?')}</FlexItem>
+          <Flex direction={{ default: 'column' }}>
             <FlexItem>
-              <Button variant="primary" onClick={expireSilence}>
-                {t('Expire silence')}
-              </Button>
+              {errorMessage && (
+                <PFAlert isInline title={t('An error occurred')} variant="danger">
+                  <Panel isScrollable>
+                    <PanelMain maxHeight="100px">
+                      <PanelMainBody className="pf-v6-u-text-break-word monitoring__pre-line">
+                        {errorMessage}
+                      </PanelMainBody>
+                    </PanelMain>
+                  </Panel>
+                </PFAlert>
+              )}
             </FlexItem>
+            <Flex>
+              <FlexItem>{isInProgress && <LoadingInline />}</FlexItem>
+              <FlexItem align={{ default: 'alignRight' }}>
+                <Button variant="secondary" onClick={setClosed}>
+                  {t('Cancel')}
+                </Button>
+              </FlexItem>
+              <FlexItem>
+                <Button variant="primary" onClick={expireSilence}>
+                  {t('Expire silence')}
+                </Button>
+              </FlexItem>
+            </Flex>
           </Flex>
         </Flex>
-      </Flex>
+      </ModalBody>
     </Modal>
   );
 };

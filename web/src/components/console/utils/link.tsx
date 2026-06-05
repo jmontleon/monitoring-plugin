@@ -1,6 +1,6 @@
 import * as React from 'react';
 import Linkify from 'react-linkify';
-import { Button, Icon } from '@patternfly/react-core';
+import { Button } from '@patternfly/react-core';
 import { ExternalLinkAltIcon } from '@patternfly/react-icons';
 
 export const ExternalLink: React.FC<ExternalLinkProps> = ({
@@ -14,11 +14,7 @@ export const ExternalLink: React.FC<ExternalLinkProps> = ({
   <Button
     variant="link"
     component="a"
-    icon={
-      <Icon size="sm">
-        <ExternalLinkAltIcon />
-      </Icon>
-    }
+    icon={<ExternalLinkAltIcon />}
     className={additionalClassName}
     href={href}
     target="_blank"

@@ -8,6 +8,8 @@ import {
   Flex,
   FlexItem,
   Modal,
+  ModalBody,
+  ModalHeader,
   ModalVariant,
   TimePicker,
 } from '@patternfly/react-core';
@@ -83,13 +85,12 @@ const CustomTimeRangeModal: React.FC<CustomTimeRangeModalProps> = ({
 
   return (
     <Modal
-      hasNoBodyWrapper
       isOpen={isOpen}
       position="top"
-      showClose={false}
-      title={t('Custom time range')}
       variant={ModalVariant.small}
     >
+      <ModalHeader title={t('Custom time range')} />
+      <ModalBody>
       <Flex className="custom-time-range-modal" direction={{ default: 'column' }}>
         <FlexItem spacer={{ default: 'spacerNone' }}>
           <label>{t('From')}</label>
@@ -126,6 +127,7 @@ const CustomTimeRangeModal: React.FC<CustomTimeRangeModalProps> = ({
           </FlexItem>
         </Flex>
       </Flex>
+      </ModalBody>
     </Modal>
   );
 };

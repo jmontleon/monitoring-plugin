@@ -48,7 +48,6 @@ import {
   PageBreadcrumb,
   PageGroup,
   PageSection,
-  PageSectionVariants,
   Popover,
   Split,
   SplitItem,
@@ -151,7 +150,7 @@ const AlertsDetailsPage_: React.FC<AlertsDetailsPageProps> = ({ history, match }
             <Breadcrumb className="monitoring-breadcrumbs">
               <BreadcrumbItem>
                 <Link
-                  className="pf-v5-c-breadcrumb__link"
+                  className="pf-v6-c-breadcrumb__link"
                   to={getAlertsUrl(perspective, namespace)}
                 >
                   {t('Alerts')}
@@ -160,7 +159,7 @@ const AlertsDetailsPage_: React.FC<AlertsDetailsPageProps> = ({ history, match }
               <BreadcrumbItem isActive>{t('Alert details')}</BreadcrumbItem>
             </Breadcrumb>
           </PageBreadcrumb>
-          <PageSection variant={PageSectionVariants.light}>
+          <PageSection>
             <Split hasGutter>
               <SplitItem>
                 <Title headingLevel="h1">
@@ -190,14 +189,15 @@ const AlertsDetailsPage_: React.FC<AlertsDetailsPageProps> = ({ history, match }
             </Split>
           </PageSection>
         </PageGroup>
+        <PageGroup>
         <Divider />
-        <PageSection variant={PageSectionVariants.light}>
+        <PageSection>
           <Toolbar className="monitoring-alert-detail-toolbar">
             <ToolbarContent>
               <ToolbarItem variant="label">
                 <Title headingLevel="h2">{t('Alert details')}</Title>
               </ToolbarItem>
-              <ToolbarGroup align={{ default: 'alignRight' }}>
+              <ToolbarGroup align={{ default: 'alignEnd' }}>
                 <ActionServiceProvider context={{ 'alert-detail-toolbar-actions': { alert } }}>
                   {({ actions, loaded }) =>
                     loaded
@@ -206,15 +206,15 @@ const AlertsDetailsPage_: React.FC<AlertsDetailsPageProps> = ({ history, match }
                             return (
                               <ToolbarItem
                                 key={action.id}
-                                spacer={{ default: 'spacerNone' }}
-                                className="pf-v5-u-px-md"
+                                gap={{ default: 'gapNone' }}
+                                className="pf-v6-u-px-md"
                               >
                                 <Link to={action.cta.href}>{action.label}</Link>
                               </ToolbarItem>
                             );
                           } else if (isActionWithCallback(action)) {
                             return (
-                              <ToolbarItem key={action.id} spacer={{ default: 'spacerNone' }}>
+                              <ToolbarItem key={action.id} gap={{ default: 'gapNone' }}>
                                 <Button variant="link" onClick={action.cta}>
                                   {action.label}
                                 </Button>
@@ -384,12 +384,13 @@ const AlertsDetailsPage_: React.FC<AlertsDetailsPageProps> = ({ history, match }
         {silencesLoaded && !_.isEmpty(alert?.silencedBy) && (
           <>
             <Divider />
-            <PageSection variant={PageSectionVariants.light}>
+            <PageSection>
               <Title headingLevel="h2">{t('Silenced by')}</Title>
               <SilencedByList silences={alert?.silencedBy} />
             </PageSection>
           </>
         )}
+        </PageGroup>
       </StatusBox>
     </>
   );
@@ -480,8 +481,8 @@ const AlertStateHelp: React.FC = () => {
   return (
     <DescriptionList isCompact>
       <DescriptionListGroup>
-        <DescriptionListTerm>
-          <AlertStateIcon state={AlertStates.Pending} /> <strong>{t('Pending: ')}</strong>
+        <DescriptionListTerm icon={<AlertStateIcon state={AlertStates.Pending} />}>
+          <strong>{t('Pending: ')}</strong>
         </DescriptionListTerm>
         <DescriptionListDescription>
           {t(
@@ -490,8 +491,8 @@ const AlertStateHelp: React.FC = () => {
         </DescriptionListDescription>
       </DescriptionListGroup>
       <DescriptionListGroup>
-        <DescriptionListTerm>
-          <AlertStateIcon state={AlertStates.Firing} /> <strong>{t('Firing: ')}</strong>
+        <DescriptionListTerm icon={<AlertStateIcon state={AlertStates.Firing} />}>
+          <strong>{t('Firing: ')}</strong>
         </DescriptionListTerm>
         <DescriptionListDescription>
           {t(
@@ -500,8 +501,8 @@ const AlertStateHelp: React.FC = () => {
         </DescriptionListDescription>
       </DescriptionListGroup>
       <DescriptionListGroup>
-        <DescriptionListTerm>
-          <AlertStateIcon state={AlertStates.Silenced} /> <strong>{t('Silenced: ')}</strong>
+        <DescriptionListTerm icon={<AlertStateIcon state={AlertStates.Silenced} />}>
+          <strong>{t('Silenced: ')}</strong>
         </DescriptionListTerm>
         <DescriptionListDescription>
           {t(

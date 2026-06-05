@@ -31,7 +31,7 @@ const alertStateOrder = (alert: Alert) => [
 ];
 
 export const tableAggregatedAlertClasses = [
-  'pf-v5-u-w-50 pf-u-w-33-on-sm', // Name
+  'pf-v6-u-w-50 pf-u-w-33-on-sm', // Name
   'pf-m-hidden pf-m-visible-on-sm', // Severity
   'pf-m-hidden pf-m-visible-on-sm', // Total
   '', // State

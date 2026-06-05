@@ -5,9 +5,13 @@ import {
   useActiveNamespace,
   useResolvedExtensions,
 } from '@openshift-console/dynamic-plugin-sdk';
+// TODO: PFv6 behavioral change - Tooltip and Select render Popper, whose 'appendTo' default
+// changed from 'inline' to () => document.body. If tooltips/selects render in portals unexpectedly,
+// pass popperProps={{ appendTo: 'inline' }} to restore the old behavior.
 import {
   Tooltip,
   Select,
+  SelectList,
   SelectOption,
   MenuToggle,
   MenuToggleElement,
@@ -93,14 +97,18 @@ export const evaluateVariableTemplate = (
 const LegacyDashboardsVariableOption = ({ value, isSelected, ...rest }) =>
   isIntervalVariable(String(value)) ? (
     <Tooltip content={value}>
-      <SelectOption value={value} isSelected={isSelected || false}>
-        Auto interval
-      </SelectOption>
+      <SelectList>
+        <SelectOption value={value} isSelected={isSelected || false}>
+          Auto interval
+        </SelectOption>
+      </SelectList>
     </Tooltip>
   ) : (
-    <SelectOption value={value} isSelected={isSelected || false} {...rest}>
-      {value === MONITORING_DASHBOARDS_VARIABLE_ALL_OPTION_KEY ? 'All' : value}
-    </SelectOption>
+    <SelectList>
+      <SelectOption value={value} isSelected={isSelected || false} {...rest}>
+        {value === MONITORING_DASHBOARDS_VARIABLE_ALL_OPTION_KEY ? 'All' : value}
+      </SelectOption>
+    </SelectList>
   );
 
 const LegacyDashboardsVariableDropdown: React.FC<VariableDropdownProps> = ({
@@ -289,8 +297,9 @@ const LegacyDashboardsVariableDropdown: React.FC<VariableDropdownProps> = ({
               className="monitoring-dashboards__dropdown-button"
               isDisabled={true}
               onClick={(e) => e.preventDefault()}
+              icon={<RedExclamationCircleIcon />}
             >
-              <RedExclamationCircleIcon /> {t('Error loading options')}
+              {t('Error loading options')}
             </MenuToggle>
           )}
         />

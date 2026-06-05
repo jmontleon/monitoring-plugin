@@ -64,18 +64,18 @@ export const TypeaheadSelect: React.FC<TypeaheadSelectProps> = ({
 
   const handleSelect = (
     _event: React.MouseEvent<Element, MouseEvent> | undefined,
-    value: string | undefined,
+    value: SelectOptionProps['value'],
   ) => {
     if (!value) {
-      setSelected(undefined);
+      setSelected('');
       setIsOpen(false);
       return;
     }
-    setSelected(value);
+    setSelected(String(value));
     setInputValue('');
     setIsOpen(false);
     setSelectOptions(options);
-    onSelect(value);
+    onSelect(String(value));
   };
 
   const resetActiveAndFocusedItem = () => {
@@ -234,9 +234,7 @@ export const TypeaheadSelect: React.FC<TypeaheadSelectProps> = ({
         />
 
         <TextInputGroupUtilities {...(!inputValue ? { style: { display: 'none' } } : {})}>
-          <Button variant="plain" onClick={onClearButtonClick} aria-label="Clear input value">
-            <TimesIcon aria-hidden />
-          </Button>
+          <Button variant="plain" onClick={onClearButtonClick} aria-label="Clear input value" icon={<TimesIcon aria-hidden />} />
         </TextInputGroupUtilities>
       </TextInputGroup>
     </MenuToggle>

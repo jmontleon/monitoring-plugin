@@ -73,7 +73,8 @@ const AggregateAlertTableRow: AggregateAlertTableRowProps = ({
   const firstAlert = aggregatedAlert?.alerts?.[0];
 
   return (
-    <Tbody key={title} isExpanded={isExpanded} role="rowgroup" className="aggregatedalert-row">
+    <Table key={title}>
+    <Tbody isExpanded={isExpanded} role="rowgroup" className="aggregatedalert-row">
       <Tr>
         <Td
           expand={{
@@ -137,6 +138,7 @@ const AggregateAlertTableRow: AggregateAlertTableRowProps = ({
         </Td>
       </Tr>
     </Tbody>
+    </Table>
   );
 };
 

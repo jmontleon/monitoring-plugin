@@ -1,5 +1,5 @@
 import * as _ from 'lodash-es';
-import { Tooltip, SelectOption } from '@patternfly/react-core';
+import { Tooltip, SelectList, SelectOption } from '@patternfly/react-core';
 import {
   DEFAULT_ALL_VALUE,
   ListVariableDefinition,
@@ -34,14 +34,18 @@ const isIntervalVariable = (itemKey: string): boolean =>
 const VariableOptionComponent = ({ value, isSelected, ...rest }) =>
   isIntervalVariable(String(value)) ? (
     <Tooltip content={value}>
-      <SelectOption value={value} isSelected={isSelected || false}>
-        Auto interval
-      </SelectOption>
+      <SelectList>
+        <SelectOption value={value} isSelected={isSelected || false}>
+          Auto interval
+        </SelectOption>
+      </SelectList>
     </Tooltip>
   ) : (
-    <SelectOption value={value} isSelected={isSelected || false} {...rest}>
-      {value === DEFAULT_ALL_VALUE ? 'All' : value}
-    </SelectOption>
+    <SelectList>
+      <SelectOption value={value} isSelected={isSelected || false} {...rest}>
+        {value === DEFAULT_ALL_VALUE ? 'All' : value}
+      </SelectOption>
+    </SelectList>
   );
 
 function ListVariable({ name, id }: VariableDropdownProps) {

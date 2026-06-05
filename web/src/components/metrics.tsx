@@ -14,15 +14,15 @@ import {
   DropdownItem,
   DropdownList,
   EmptyState,
+  EmptyStateActions,
   EmptyStateBody,
-  EmptyStateIcon,
+  EmptyStateFooter,
   EmptyStateVariant,
   Grid,
   GridItem,
   MenuToggle,
   MenuToggleElement,
   PageSection,
-  PageSectionVariants,
   SelectOptionProps,
   Split,
   SplitItem,
@@ -277,14 +277,14 @@ const MetricsActionsMenu: React.FC = () => {
   return (
     <Dropdown
       isOpen={isOpen}
-      onSelect={setClosed}
+      onSelect={() => setClosed()}
       onOpenChange={(open: boolean) => (open ? setIsOpen() : setClosed())}
       toggle={(toggleRef: React.Ref<MenuToggleElement>) => (
         <MenuToggle ref={toggleRef} onClick={setIsOpen} isExpanded={isOpen}>
           Actions
         </MenuToggle>
       )}
-      popperProps={{ position: 'right' }}
+      popperProps={{ placement: 'end' }}
       shouldFocusToggleOnSelect
     >
       <DropdownList>
@@ -325,8 +325,9 @@ export const ToggleGraph: React.FC = () => {
       className="pf-v5-m-link--align-right query-browser__toggle-graph"
       onClick={toggle}
       variant="link"
+      icon={icon}
     >
-      {icon} {hideGraphs ? t('Show graph') : t('Hide graph')}
+      {hideGraphs ? t('Show graph') : t('Hide graph')}
     </Button>
   );
 };
@@ -342,13 +343,14 @@ const ExpandButton = ({ isExpanded, onClick }) => {
       onClick={onClick}
       title={title}
       variant="plain"
-    >
-      {isExpanded ? (
-        <AngleDownIcon className="query-browser__expand-icon" />
-      ) : (
-        <AngleRightIcon className="query-browser__expand-icon" />
-      )}
-    </Button>
+      icon={
+        isExpanded ? (
+          <AngleDownIcon className="query-browser__expand-icon" />
+        ) : (
+          <AngleRightIcon className="query-browser__expand-icon" />
+        )
+      }
+    />
   );
 };
 
@@ -1033,11 +1035,12 @@ const QueryBrowserWrapper: React.FC<{
   if (customDataSourceName && customDatasourceError) {
     return (
       <div className="query-browser__wrapper graph-empty-state">
-        <EmptyState variant={EmptyStateVariant.full}>
-          <EmptyStateIcon icon={ChartLineIcon} />
-          <Title headingLevel="h2" size="md">
-            {t('Error loading custom data source')}
-          </Title>
+        <EmptyState
+          variant={EmptyStateVariant.full}
+          icon={ChartLineIcon}
+          headingLevel="h2"
+          titleText={t('Error loading custom data source')}
+        >
           <EmptyStateBody>
             {t('An error occurred while loading the custom data source.')}
           </EmptyStateBody>
@@ -1049,17 +1052,22 @@ const QueryBrowserWrapper: React.FC<{
   if (queryStrings.join('') === '') {
     return (
       <div className="query-browser__wrapper graph-empty-state">
-        <EmptyState variant={EmptyStateVariant.full}>
-          <EmptyStateIcon icon={ChartLineIcon} />
-          <Title headingLevel="h2" size="md">
-            {t('No query entered')}
-          </Title>
+        <EmptyState
+          variant={EmptyStateVariant.full}
+          icon={ChartLineIcon}
+          headingLevel="h2"
+          titleText={t('No query entered')}
+        >
           <EmptyStateBody>
             {t('Enter a query in the box below to explore metrics for this cluster.')}
           </EmptyStateBody>
-          <Button onClick={insertExampleQuery} variant="primary">
-            {t('Insert example query')}
-          </Button>
+          <EmptyStateFooter>
+            <EmptyStateActions>
+              <Button onClick={insertExampleQuery} variant="primary">
+                {t('Insert example query')}
+              </Button>
+            </EmptyStateActions>
+          </EmptyStateFooter>
         </EmptyState>
       </div>
     );
@@ -1200,7 +1208,7 @@ const QueryBrowserPage_: React.FC = () => {
   if (customDataSourceName) {
     if (!extensionsResolved || (!customDataSourceIsResolved && !customDatasourceError)) {
       return (
-        <PageSection variant={PageSectionVariants.light}>
+        <PageSection variant="default">
           <Bullseye>
             <LoadingInline />
           </Bullseye>
@@ -1214,7 +1222,7 @@ const QueryBrowserPage_: React.FC = () => {
       <Helmet>
         <title>{t('Metrics')}</title>
       </Helmet>
-      <PageSection variant={PageSectionVariants.light}>
+      <PageSection variant="default">
         <Split hasGutter>
           <SplitItem>
             <Title headingLevel="h1">{t('Metrics')}</Title>
@@ -1228,7 +1236,7 @@ const QueryBrowserPage_: React.FC = () => {
           </SplitItem>
         </Split>
       </PageSection>
-      <PageSection variant={PageSectionVariants.light}>
+      <PageSection variant="default">
         <Grid>
           <GridItem className="query-browser__toggle-graph-container">
             <ToggleGraph />

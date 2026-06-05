@@ -25,12 +25,12 @@ export const DashboardDropdown: React.FC<DashboardDropdownProps> = ({
   const allTags = _.flatMap(items, 'tags');
   const uniqueTags = _.uniq(allTags);
 
-  const OptionComponent = ({ value, isSelected, ...rest }) => {
+  const OptionComponent = ({ value, ...rest }) => {
     const matchedValue = items.find((item) => {
       return item.name === value;
     });
     return (
-      <SelectOption value={value} isSelected={isSelected || false} {...rest}>
+      <SelectOption value={value} {...rest}>
         <div className="monitoring-dashboards__dashboard_dropdown_item">
           <span>{matchedValue?.title}</span>
           <div className="monitoring-dashboards__dashboard_dropdown_tags">

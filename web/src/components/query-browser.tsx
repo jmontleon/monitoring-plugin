@@ -28,13 +28,11 @@ import {
   DropdownList,
   EmptyState,
   EmptyStateBody,
-  EmptyStateIcon,
   EmptyStateVariant,
   MenuToggle,
   MenuToggleElement,
   InputGroup,
   TextInput,
-  Title,
   InputGroupItem,
   Truncate,
 } from '@patternfly/react-core';
@@ -100,11 +98,7 @@ export const Error: React.FC<ErrorProps> = ({ error, title = 'An error occurred'
 
 const GraphEmptyState: React.FC<GraphEmptyStateProps> = ({ children, title }) => (
   <div className="query-browser__wrapper graph-empty-state">
-    <EmptyState variant={EmptyStateVariant.full}>
-      <EmptyStateIcon icon={ChartLineIcon} />
-      <Title headingLevel="h2" size="md">
-        {title}
-      </Title>
+    <EmptyState variant={EmptyStateVariant.full} icon={ChartLineIcon} headingLevel="h2" titleText={title}>
       <EmptyStateBody>{children}</EmptyStateBody>
     </EmptyState>
   </div>
@@ -172,7 +166,6 @@ const SpanControls: React.FC<SpanControlsProps> = React.memo(
                   aria-label={t('graph timespan')}
                 />
               )}
-              popperProps={{ position: 'right' }}
             >
               <DropdownList>{dropdownItems}</DropdownList>
             </Dropdown>
@@ -505,7 +498,7 @@ const Graph: React.FC<GraphProps> = React.memo(
             itemsPerRow={4}
             orientation="vertical"
             style={{
-              labels: { fontSize: 11, fill: 'var(--pf-v5-global--Color--100)' },
+              labels: { fontSize: 11, fill: 'var(--pf-t--global--text--color--regular)' },
             }}
             symbolSpacer={4}
           />

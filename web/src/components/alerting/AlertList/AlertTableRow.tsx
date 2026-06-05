@@ -31,13 +31,13 @@ import {
 import { Link } from 'react-router-dom';
 
 const tableAlertClasses = [
-  'pf-v5-u-w-50 pf-u-w-33-on-sm', // Name
+  'pf-v6-u-w-50 pf-u-w-33-on-sm', // Name
   'pf-m-hidden pf-m-visible-on-sm', // Severity
   '', // Namespace
   '', // State
   'pf-m-hidden pf-m-visible-on-sm', // Source
   'pf-m-hidden pf-m-visible-on-sm', // Cluster
-  'dropdown-kebab-pf pf-v5-c-table__action',
+  'dropdown-kebab-pf pf-v6-c-table__action',
 ];
 
 const AlertTableRow: React.FC<{ alert: Alert }> = ({ alert }) => {

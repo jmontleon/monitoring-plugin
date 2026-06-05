@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-const PF_THEME_DARK_CLASS = 'pf-v5-theme-dark';
+const PF_THEME_DARK_CLASS = 'pf-v6-theme-dark';
 const PF_THEME_DARK_CLASS_LEGACY = 'pf-theme-dark'; // legacy class name needed to support PF4
 
 /**

@@ -12,7 +12,6 @@ const KebabDropdown: React.FC<{ dropdownItems: any[] }> = ({ dropdownItems }) =>
       isOpen={isOpen}
       onSelect={setClosed}
       onOpenChange={(open: boolean) => (open ? setOpen() : setClosed())}
-      popperProps={{ position: 'right' }}
       toggle={(toggleRef: React.Ref<MenuToggleElement>) => (
         <MenuToggle
           ref={toggleRef}
@@ -21,9 +20,8 @@ const KebabDropdown: React.FC<{ dropdownItems: any[] }> = ({ dropdownItems }) =>
           variant="plain"
           onClick={setIsOpen}
           isExpanded={isOpen}
-        >
-          <EllipsisVIcon />
-        </MenuToggle>
+          icon={<EllipsisVIcon />}
+        />
       )}
       shouldFocusToggleOnSelect
     >

@@ -377,8 +377,8 @@ const PanelsRow: React.FC<PanelsRowProps> = ({ row, perspective }) => {
           style={{ fontSize: 24 }}
           title={title}
           variant="plain"
+          icon={<Icon />}
         >
-          <Icon />
           &nbsp;{row.title}
         </Button>
       )}
