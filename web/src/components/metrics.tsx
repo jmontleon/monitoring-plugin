@@ -284,7 +284,7 @@ const MetricsActionsMenu: React.FC = () => {
           Actions
         </MenuToggle>
       )}
-      popperProps={{ placement: 'end' }}
+      popperProps={{ placement: 'bottom-end' }}
       shouldFocusToggleOnSelect
     >
       <DropdownList>

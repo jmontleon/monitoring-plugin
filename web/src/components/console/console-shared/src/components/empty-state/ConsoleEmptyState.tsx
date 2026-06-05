@@ -46,7 +46,7 @@ export const ConsoleEmptyState: React.FC<ConsoleEmptyStateProps> = ({
       data-test={dataTest}
       {...props}
       {...(title ? { titleText: title } : {})}
-      {...(Icon ? { icon: <Icon /> } : {})}
+      {...(Icon ? { icon: Icon } : {})}
     >
       {body}
       {footer}

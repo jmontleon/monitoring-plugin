@@ -53,9 +53,9 @@ const patternflyBlue500 = '#004080';
 const patternflyBlue600 = '#002952';
 const defaultPaletteColors = [patternflyBlue400, patternflyBlue500, patternflyBlue600];
 
-const patternflyChartsMultiUnorderedPalette = getThemeColors(
+const patternflyChartsMultiUnorderedPalette = (getThemeColors(
   ChartThemeColor.multiUnordered,
-).chart.colorScale.flatMap((cssColor) => {
+).chart.colorScale as string[]).flatMap((cssColor) => {
   // colors are stored as 'var(--pf-chart-theme--multi-color-unordered--ColorScale--3400, #73c5c5)'
   // need to extract the hex value, because fillStyle() of <canvas> does not support CSS vars
   const match = cssColor.match(/#[a-fA-F0-9]+/);
